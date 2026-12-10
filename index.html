@@ -74,8 +74,20 @@ nav.top ul .mo{display:none}
 #intro .cin-label{position:absolute;left:1.5rem;bottom:calc(env(safe-area-inset-bottom,0px) + 2rem);font-family:"Barlow Condensed",system-ui,sans-serif;font-weight:700;max-width:65%}
 #intro .cin-track{position:absolute;bottom:0;left:0;right:0;height:3px;background:#303034}
 #intro .cin-progress{height:100%;width:100%;background:var(--amb);transform-origin:left;transform:scaleX(0)}
-#intro.running .cin-progress{transform:scaleX(1);transition:transform 19s linear}
+#intro.running .cin-progress{transform:scaleX(1);transition:transform 19.5s linear}
 #home .bg{transition:transform .35s ease-out}
+/* Persistent cinematic narration above every image */
+#intro .cin-copy{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:clamp(1.5rem,6vw,7rem);padding-bottom:clamp(7rem,20vh,13rem);pointer-events:none;background:linear-gradient(90deg,rgba(5,7,10,.78),rgba(5,7,10,.12) 70%,transparent),linear-gradient(0deg,rgba(5,7,10,.7),transparent 65%);color:white}
+#intro .cin-copy.center{align-items:center;justify-content:center;text-align:center;padding:1.5rem;background:radial-gradient(ellipse,rgba(5,7,10,.75),rgba(5,7,10,.15))}
+#intro #cin-kicker{font:700 clamp(1rem,1.5vw,1.35rem)/1.4 system-ui,sans-serif;letter-spacing:.14em;color:#ffc47d;text-shadow:0 2px 8px #000;margin-bottom:.6rem}
+#intro #cin-title{font:400 clamp(2rem,5.4vw,6rem)/1.1 "Black Ops One",Impact,system-ui,sans-serif;letter-spacing:.02em;color:white;text-shadow:0 3px 8px #000,0 6px 35px #000;max-width:19ch;overflow-wrap:break-word}
+#intro #cin-sub{font:600 clamp(1.05rem,2vw,1.75rem)/1.45 system-ui,sans-serif;color:white;text-shadow:0 2px 8px #000;max-width:46ch;margin-top:.8rem}
+#intro .cin-copy.final #cin-title{font-size:clamp(2.4rem,8vw,8rem);max-width:11ch}
+#intro .cin-copy.center #cin-title{max-width:90vw}
+#intro .ctrl,#intro .cin-label,#intro .cin-track{z-index:7}
+#intro .ctrl{font-size:1rem}
+#intro .cin-label{font-size:clamp(.9rem,1.3vw,1.1rem)}
+@media(max-width:540px){#intro .cin-copy{padding:1.25rem 1.25rem 8rem}#intro .cin-copy.center{padding:1.25rem}#intro .cin-label{bottom:5rem;max-width:calc(100% - 3rem)}}
 /* hero */
 #home{height:100vh;min-height:620px;display:flex;align-items:flex-end;overflow:hidden;padding:0 0 9vh}
 .bg{position:absolute;inset:-3%;background:center/cover;will-change:transform}
@@ -180,9 +192,9 @@ footer .links{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:1.2rem 0}foote
  <div class="shot" id="s3" style="background-image:url(assets/img/hero-rooftop.jpg)"></div>
  <div class="shot" id="s4" style="background-image:url(assets/img/brooklyn-waterfront.jpg)"></div>
  <div class="shot" id="s5" style="background-image:url(assets/img/night-skyline.jpg)"></div>
- <div class="t" id="t1"><span class="ugn" style="font-size:1.4rem">UGN STUDIOS</span><p class="cond" style="font:700 1rem 'Barlow Condensed';letter-spacing:.4em;margin-top:.6rem">PRESENTS</p></div>
- <div class="t" id="t2"><p>THE WORLD DIDN’T END.</p><p style="color:#ff7777">HUMANITY DID.</p></div>
- <div class="t" id="t3"><p style="font-size:clamp(2.2rem,8vw,6.5rem)">PROJECT:<br>EXTINCTION</p><p style="font:700 clamp(.85rem,2vw,1.2rem) system-ui,sans-serif;letter-spacing:.22em;margin-top:1rem">A UGN STUDIOS GAME</p></div>
+ <div id="cin-copy" class="cin-copy center">
+  <p id="cin-kicker">UGN STUDIOS</p><p id="cin-title">UGN STUDIOS</p><p id="cin-sub">PRESENTS</p>
+ </div>
  <span class="cin-label" id="cin-label">UGN STUDIOS // CONCEPT TEASER</span>
  <div class="cin-track" aria-hidden="true"><div class="cin-progress"></div></div>
  <button class="btn ctrl" id="skip">SKIP INTRO · ESC</button>
@@ -348,19 +360,18 @@ function later(fn,ms){timers.push(setTimeout(fn,ms))}
 function finishIntro(){intro.hidden=true;intro.classList.remove('leaving','running');backgroundNodes().forEach(e=>e.inert=false);document.body.style.overflow=oldOverflow;active=false;document.dispatchEvent(new Event('cinematicchange'));if(oldFocus&&oldFocus.isConnected&&oldFocus!==document.body)oldFocus.focus({preventScroll:true});else document.querySelector('#home .btn')?.focus({preventScroll:true})}
 function endIntro(){if(!active||intro.classList.contains('leaving'))return;generation++;resetTimers();intro.classList.add('leaving');if(RM)finishIntro();else endTimer=setTimeout(finishIntro,930)}
 function readyImage(id){const css=getComputedStyle($(id)).backgroundImage;const url=css.slice(4,-1).replace(/^["']|["']$/g,'');if(!url||css==='none')return Promise.reject(Error('No artwork'));const img=new Image();img.src=url;return typeof img.decode==='function'?img.decode():new Promise((ok,fail)=>{if(img.complete){img.naturalWidth?ok():fail();return}img.onload=ok;img.onerror=fail})}
-async function playIntro(){if(active)return;if(RM){$('home').scrollIntoView({behavior:'instant'});return}const token=++generation;resetTimers();oldFocus=document.activeElement;oldOverflow=document.body.style.overflow;active=true;intro.classList.remove('leaving','running');intro.querySelectorAll('.on,.incoming').forEach(e=>e.classList.remove('on','incoming'));intro.hidden=false;document.body.style.overflow='hidden';backgroundNodes().forEach(e=>e.inert=true);skip.focus({preventScroll:true});document.dispatchEvent(new Event('cinematicchange'));label.textContent='UGN STUDIOS // CONCEPT TEASER';$('t1').classList.add('on');
+function setIntroCopy(kicker,title,sub,mode=''){const copy=$('cin-copy');copy.className='cin-copy'+(mode?' '+mode:'');$('cin-kicker').textContent=kicker;$('cin-title').textContent=title;$('cin-sub').textContent=sub}
+async function playIntro(){if(active)return;if(RM){$('home').scrollIntoView({behavior:'instant'});return}const token=++generation;resetTimers();oldFocus=document.activeElement;oldOverflow=document.body.style.overflow;active=true;intro.classList.remove('leaving','running');intro.querySelectorAll('.on,.incoming').forEach(e=>e.classList.remove('on','incoming'));intro.hidden=false;document.body.style.overflow='hidden';backgroundNodes().forEach(e=>e.inert=true);skip.focus({preventScroll:true});document.dispatchEvent(new Event('cinematicchange'));setIntroCopy('UNIVERSAL GAMING NETWORK','UGN STUDIOS','PRESENTS','center');label.textContent='UGN STUDIOS // CONCEPT TEASER';
  const ready=await Promise.race([Promise.all(sceneIds.map(readyImage)).then(()=>true,()=>false),new Promise(resolve=>later(()=>resolve(false),4200))]);if(token!==generation||!active)return;if(!ready){endIntro();return}resetTimers();
- const show=id=>$(id).classList.add('on'),hide=id=>$(id).classList.remove('on');
  let previous=null;
- function scenic(id,caption){const old=previous;sceneIds.forEach(key=>$(key).classList.remove('incoming'));$(id).classList.add('incoming','on');previous=id;label.textContent=caption;if(old&&old!==id)later(()=>hide(old),1300)}
+ function scenic(id,caption,title,sub,mode=''){const old=previous;sceneIds.forEach(key=>$(key).classList.remove('incoming'));$(id).classList.add('incoming','on');previous=id;label.textContent=caption;setIntroCopy(caption,title,sub,mode);if(old&&old!==id)later(()=>$(old).classList.remove('on'),1300)}
  intro.classList.add('running');
- later(()=>{hide('t1');scenic('s1','01 / NEW YORK CITY • BEFORE THE FALL')},2100);
- later(()=>scenic('s2','02 / MANHATTAN • THE AFTERMATH'),5100);
- later(()=>scenic('s4','03 / EAST RIVER • THE SILENT CITY'),7800);
- later(()=>{scenic('s5','04 / NEW YORK • AFTER DARK');show('t2')},10500);
- later(()=>{hide('t2');scenic('s3','UGN STUDIOS • CINEMATIC CONCEPT')},14200);
- later(()=>show('t3'),15000);
- later(endIntro,19000)
+ later(()=>scenic('s1','01 / NEW YORK CITY','BEFORE THE FALL','It was just another day in New York.'),2100);
+ later(()=>scenic('s2','02 / MANHATTAN','THE OUTBREAK','Then everything changed.'),5100);
+ later(()=>scenic('s4','03 / EAST RIVER','THE SILENT CITY','A city of millions. Now fighting to survive.'),8100);
+ later(()=>scenic('s5','04 / NEW YORK AFTER DARK','THE WORLD DIDN’T END.','HUMANITY DID.','center'),11100);
+ later(()=>scenic('s3','UGN STUDIOS PRESENTS','PROJECT: EXTINCTION','A UGN STUDIOS GAME','center final'),15100);
+ later(endIntro,19500)
 }
 skip.onclick=endIntro;
 $('replay').onclick=()=>{scrollTo({top:0,behavior:'instant'});playIntro()};
