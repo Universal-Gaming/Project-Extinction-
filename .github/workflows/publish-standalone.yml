@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - 'index-assets.html'
+      - 'sitemap.xml'
+      - 'tests/seo.py'
       - 'Project-Extinction-Icons.zip'
       - 'scripts/extract-website-icons.py'
       - 'assets/img/**'
@@ -89,6 +91,8 @@ jobs:
           PY
           node --check /tmp/index.html.js
           node --check /tmp/project-extinction-single-file.html.js
+      - name: Validate search metadata and sitemap
+        run: python3 tests/seo.py
       - name: Verify all cinematic titles in Chromium
         run: |
           npm install --no-save --no-package-lock playwright@1.51.1
@@ -115,7 +119,7 @@ jobs:
       - name: Prepare Pages artifact
         run: |
           mkdir -p _site
-          cp index.html project-extinction-single-file.html index-assets.html _site/
+          cp index.html project-extinction-single-file.html index-assets.html sitemap.xml _site/
           cp -r assets _site/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
