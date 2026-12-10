@@ -160,13 +160,13 @@ nav.top ul .mo{display:none}
 #files #tf{align-items:center;flex-wrap:wrap}#files #tin{min-width:8rem;padding:.6rem;border-bottom:1px solid #3b4539}
 @media(max-width:600px){.archive-head span:last-child{margin-left:0}#files .archive-file summary{grid-template-columns:1fr}.archive-time{grid-column:1;grid-row:3}.mail-meta dl{grid-template-columns:4.4rem minmax(0,1fr)}}
 
-/* Footer visit counter */
-.site-views{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;border-top:1px solid var(--stl);padding-top:1.2rem;margin-top:1.5rem}
-.site-views a{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;color:var(--amb)}
-.site-views img{height:24px;width:auto;max-width:100%;display:block}
-.site-views img[hidden],.site-views [hidden]{display:none!important}
-.site-views small{color:#a9a79f;font-size:.78rem}
-.site-views .views-fallback{font:700 .88rem "Barlow Condensed",system-ui,sans-serif;letter-spacing:.05em;color:var(--wht)}
+/* Compact header visit counter */
+nav.top .mark{margin-right:0}
+nav.top .site-views{display:inline-flex;align-items:center;flex-shrink:0;margin-right:auto;color:var(--wht);font:700 .82rem "Barlow Condensed",system-ui,sans-serif;white-space:nowrap;letter-spacing:.06em}
+nav.top .site-views img{display:block;height:20px;width:auto;max-width:110px}
+nav.top .site-views [hidden]{display:none!important}
+@media(max-width:1650px){nav.top ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:1rem;background:var(--blk);padding:1.5rem;border-bottom:1px solid var(--stl)}nav.top ul.open{display:flex}#mb{display:block}nav.top .nb{display:none}nav.top ul .mo{display:block}}
+@media(max-width:540px){nav.top{gap:.45rem;padding-left:.7rem;padding-right:.7rem}nav.top .ugn{font-size:.72rem;letter-spacing:.1em}nav.top .mark{white-space:normal;font-size:.72rem;min-width:0;padding-left:.5rem}nav.top .site-views{font-size:.75rem}nav.top .site-views img{height:17px;max-width:90px}}
 /* hero */
 #home{height:100vh;min-height:620px;display:flex;align-items:flex-end;overflow:hidden;padding:0 0 9vh}
 .bg{position:absolute;inset:-3%;background:center/cover;will-change:transform}
@@ -288,6 +288,10 @@ footer .links{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:1.2rem 0}foote
 <nav class="top" id="nav" aria-label="Main">
  <a class="ugn" href="https://www.universalgaming.us" target="_blank" rel="noopener">UGN STUDIOS</a>
  <a class="mark" href="#home">PROJECT: EXTINCTION</a>
+ <div class="site-views" id="site-views" title="Total site page views since counter installation">
+  <span id="views-fallback">Visits: -</span>
+  <img id="views-badge" alt="Visits" height="20" hidden referrerpolicy="no-referrer">
+ </div>
  <button id="mb" aria-label="Open menu" aria-expanded="false" aria-controls="menu">☰</button>
  <ul id="menu">
   <li><a href="#home">HOME</a></li><li><a href="#vision">THE VISION</a></li><li><a href="#world">THE WORLD</a></li><li><a href="#gameplay">GAMEPLAY</a></li><li><a href="#files">OUTBREAK FILES</a></li><li><a href="#media">MEDIA</a></li><li><a href="#development">DEVELOPMENT</a></li><li><a href="#community">COMMUNITY</a></li>
@@ -481,13 +485,6 @@ footer .links{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:1.2rem 0}foote
  <p>An original open-world survival game in development by UGN Studios, part of Universal Gaming Network.</p>
  <div class="links"><a href="https://www.universalgaming.us" target="_blank" rel="noopener">UGN Studios</a><a href="https://www.universalgaming.us" target="_blank" rel="noopener">Official Website</a><a href="https://universal-gaming.github.io/UGN-Project-Extintion-Map/" target="_blank" rel="noopener">Interactive World Project</a><a href="#vision">Game Vision</a><a href="#technology">Technology</a><a href="#journal">Development Updates</a><a href="#faq">FAQ</a><a href="https://discord.gg/ApxvUYhuGh" target="_blank" rel="noopener">Discord Community</a><a href="#media">Media Gallery</a><button class="replay" id="replay">Replay intro</button></div>
  <p><small>Project: Extinction is currently in development. Concept artwork, planned gameplay mechanics, world scope and technical features are subject to change. Interactive geographic previews and concept environments do not represent final Unreal Engine gameplay.</small></p>
- <div class="site-views" id="site-views">
-  <a href="https://hits.sh/universal-gaming.github.io/Project-Extinction-/" target="_blank" rel="noopener noreferrer" aria-label="Site Views: open aggregate visit statistics">
-   <span class="views-fallback" id="views-fallback">Site Views: unavailable offline</span>
-   <img id="views-badge" alt="Site Views" height="24" hidden referrerpolicy="no-referrer">
-  </a>
-  <small>Page views since the counter was installed · <a href="https://hits.sh/privacy/" target="_blank" rel="noopener noreferrer">Counter privacy</a></small>
- </div>
 </div></footer>
 
 <script>
@@ -626,10 +623,10 @@ let sx=0;lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:tr
 (function(){
  const badge=$('views-badge'),fallback=$('views-fallback');
  if(location.protocol!=='https:'||location.hostname!=='universal-gaming.github.io'||!location.pathname.startsWith('/Project-Extinction-/'))return;
- fallback.textContent='Site Views: loading…';
+ fallback.textContent='Visits: -';
  badge.onload=()=>{badge.hidden=false;fallback.hidden=true};
- badge.onerror=()=>{badge.hidden=true;fallback.hidden=false;fallback.textContent='Site Views: temporarily unavailable'};
- badge.src='https://hits.sh/universal-gaming.github.io/Project-Extinction-.svg?view=total&style=flat-square&label=Site%20Views%3A&color=E89B35&labelColor=15171A';
+ badge.onerror=()=>{badge.hidden=true;fallback.hidden=false;fallback.textContent='Visits: -'};
+ badge.src='https://hits.sh/universal-gaming.github.io/Project-Extinction-.svg?view=total&style=flat-square&label=Visits%3A&color=08090B&labelColor=08090B';
 })();
 </script>
 </body>
