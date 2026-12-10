@@ -340,7 +340,7 @@ const backgroundNodes=()=>Array.from(document.body.children).filter(e=>e!==intro
 function resetTimers(){timers.forEach(clearTimeout);timers=[];clearTimeout(endTimer)}
 function later(fn,ms){timers.push(setTimeout(fn,ms))}
 function finishIntro(){intro.hidden=true;intro.classList.remove('leaving','running');backgroundNodes().forEach(e=>e.inert=false);document.body.style.overflow=oldOverflow;active=false;document.dispatchEvent(new Event('cinematicchange'));if(oldFocus&&oldFocus.isConnected&&oldFocus!==document.body)oldFocus.focus({preventScroll:true});else document.querySelector('#home .btn')?.focus({preventScroll:true})}
-function endIntro(){if(!active||intro.classList.contains('leaving'))return;generation++;resetTimers();try{localStorage.setItem('pe_intro','1')}catch(e){}intro.classList.add('leaving');if(RM)finishIntro();else endTimer=setTimeout(finishIntro,930)}
+function endIntro(){if(!active||intro.classList.contains('leaving'))return;generation++;resetTimers();intro.classList.add('leaving');if(RM)finishIntro();else endTimer=setTimeout(finishIntro,930)}
 function readyImage(id){const css=getComputedStyle($(id)).backgroundImage;const url=css.slice(4,-1).replace(/^["']|["']$/g,'');if(!url||css==='none')return Promise.reject(Error('No artwork'));const img=new Image();img.src=url;return typeof img.decode==='function'?img.decode():new Promise((ok,fail)=>{if(img.complete){img.naturalWidth?ok():fail();return}img.onload=ok;img.onerror=fail})}
 async function playIntro(){if(active)return;if(RM){$('home').scrollIntoView({behavior:'instant'});return}const token=++generation;resetTimers();oldFocus=document.activeElement;oldOverflow=document.body.style.overflow;active=true;intro.classList.remove('leaving','running');intro.querySelectorAll('.on,.incoming').forEach(e=>e.classList.remove('on','incoming'));intro.hidden=false;document.body.style.overflow='hidden';backgroundNodes().forEach(e=>e.inert=true);skip.focus({preventScroll:true});document.dispatchEvent(new Event('cinematicchange'));label.textContent='UGN STUDIOS // CONCEPT TEASER';$('t1').classList.add('on');
  const ready=await Promise.race([Promise.all(sceneIds.map(readyImage)).then(()=>true,()=>false),new Promise(resolve=>later(()=>resolve(false),4200))]);if(token!==generation||!active)return;if(!ready){endIntro();return}resetTimers();
@@ -358,7 +358,9 @@ async function playIntro(){if(active)return;if(RM){$('home').scrollIntoView({beh
 skip.onclick=endIntro;
 $('replay').onclick=()=>{scrollTo({top:0,behavior:'instant'});playIntro()};
 addEventListener('keydown',e=>{if(active&&e.key==='Escape'){e.preventDefault();endIntro()}else if(active&&e.key==='Tab'){e.preventDefault();skip.focus()}});
-let seen=0;try{seen=localStorage.getItem('pe_intro')}catch(e){}if(!seen&&!RM)playIntro();
+// Play on every page load; skip only for this visit. Respect reduced-motion preferences.
+if(!RM)playIntro();
+addEventListener('pageshow',event=>{if(event.persisted&&!RM&&!active)playIntro()});
 /* nav */
 const nav=$('nav'),mb=$('mb'),menu=$('menu');addEventListener('scroll',()=>nav.classList.toggle('dark',scrollY>40),{passive:true});
 mb.onclick=()=>{const o=menu.classList.toggle('open');mb.setAttribute('aria-expanded',o)};menu.onclick=()=>{menu.classList.remove('open');mb.setAttribute('aria-expanded',false)};
