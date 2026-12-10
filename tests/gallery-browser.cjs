@@ -15,5 +15,17 @@ await btn.click();await page.locator('#lb').waitFor({state:'visible'});await pag
 await page.keyboard.press('ArrowRight');await page.keyboard.press('Escape');await page.locator('#lb').waitFor({state:'hidden'});
 await page.locator('#flt button[data-category="Infrastructure"]').click();assert((await page.locator('#gal button').count())>0);assert((await page.locator('#gallery-count').textContent()).includes('Infrastructure'));
 const standalone=await browser.newPage({reducedMotion:'reduce'});await standalone.goto('http://127.0.0.1:8765/project-extinction-single-file.html',{waitUntil:'domcontentloaded'});assert.equal(await standalone.locator('#gallery-count').textContent(),'Showing 12 of 51 artworks');assert((await standalone.locator('#gal img').nth(8).getAttribute('src')).startsWith('data:image/webp;base64,'));
+const page2=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+await page2.goto('http://127.0.0.1:8765/index.html',{waitUntil:'domcontentloaded'});
+for(const id of ['vision','world','gameplay','technology','development','media','faq','community']){
+ const section=page2.locator('#'+id);assert.equal(await section.count(),1);assert(await section.locator('h2').first().isVisible());assert((await section.innerText()).length>100);
+}
+assert.equal(await page2.locator('.survival-loop article').count(),5);
+assert.equal(await page2.locator('.detail-boros article').count(),5);
+assert.equal(await page2.locator('#faq details').count(),7);
+const question=page2.locator('#faq details').first();await question.locator('summary').click();assert(await question.evaluate(el=>el.open));
+assert(await page2.locator('#development').innerText().then(t=>t.includes('not completed Unreal Engine content')));
+assert.equal(await page2.locator('#gallery-count').textContent(),'Showing 12 of 51 artworks');
+console.log('Expanded content, five boroughs, survival loop, FAQ, status disclosures and mobile gallery PASS');
 console.log('Gallery count, lazy thumbnails, fullscreen originals, filters and standalone edition PASS');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
