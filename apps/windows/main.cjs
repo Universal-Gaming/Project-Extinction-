@@ -14,7 +14,12 @@ function open(){
  {label:'Forward',accelerator:'Alt+Right',click:()=>{if(wc.navigationHistory.canGoForward())wc.navigationHistory.goForward()}},
  {label:'Home',accelerator:'Alt+Home',click:()=>win.loadURL(HOME)},
  {label:'Refresh',accelerator:'Ctrl+R',click:()=>wc.reload()},
- {label:'Fullscreen',accelerator:'F11',click:()=>win.setFullScreen(!win.isFullScreen())}]}]));
+ {label:'Fullscreen',accelerator:'F11',click:()=>win.setFullScreen(!win.isFullScreen())}, {label:'GPU diagnostics',click:async()=>{const result=await wc.executeJavaScript('(async()=>({webgpu:!!navigator.gpu,adapter:!!(await navigator.gpu?.requestAdapter()),controllers:Array.from(navigator.getGamepads?.()||[]).filter(Boolean).length}))()').catch(()=>({webgpu:false}));require('electron').dialog.showMessageBox(win,{message:'Graphics diagnostics',detail:JSON.stringify(result,null,2)})}}]}]));
+ const mapURL=url=>{try{const u=new URL(url);return u.hostname==='universal-gaming.github.io'&&u.pathname.toLowerCase().startsWith('/ugn-project-extintion-map/')}catch{return false}};
+ let automatic=false;
+ function sync(_event,url){if(mapURL(url)){if(!win.isFullScreen()){automatic=true;win.setFullScreen(true)}}else if(automatic){automatic=false;win.setFullScreen(false)}}
+ wc.on('did-navigate',sync);wc.on('did-navigate-in-page',sync);
+ win.on('enter-full-screen',()=>win.setMenuBarVisibility(false));win.on('leave-full-screen',()=>{automatic=false;win.setMenuBarVisibility(true)});
  win.loadURL(HOME);
 }
 app.whenReady().then(open);app.on('window-all-closed',()=>app.quit());
