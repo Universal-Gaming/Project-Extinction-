@@ -88,6 +88,11 @@ nav.top ul .mo{display:none}
 #intro .ctrl{font-size:1rem}
 #intro .cin-label{font-size:clamp(.9rem,1.3vw,1.1rem)}
 @media(max-width:540px){#intro .cin-copy{padding:1.25rem 1.25rem 8rem}#intro .cin-copy.center{padding:1.25rem}#intro .cin-label{bottom:5rem;max-width:calc(100% - 3rem)}}
+/* Keep every cinematic caption inside the same centered safe area. */
+#intro #cin-copy{box-sizing:border-box;position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;text-align:center;padding:clamp(1.25rem,5vw,5rem);background:radial-gradient(ellipse,rgba(5,7,10,.74),rgba(5,7,10,.12) 70%);opacity:1;visibility:visible}
+#intro #cin-title,#intro #cin-sub,#intro #cin-kicker{display:block;opacity:1;visibility:visible;max-width:100%}
+#intro #cin-title{max-width:min(90vw,24ch)}
+#intro #cin-sub{max-width:min(85vw,46ch)}
 /* hero */
 #home{height:100vh;min-height:620px;display:flex;align-items:flex-end;overflow:hidden;padding:0 0 9vh}
 .bg{position:absolute;inset:-3%;background:center/cover;will-change:transform}
@@ -360,15 +365,15 @@ function later(fn,ms){timers.push(setTimeout(fn,ms))}
 function finishIntro(){intro.hidden=true;intro.classList.remove('leaving','running');backgroundNodes().forEach(e=>e.inert=false);document.body.style.overflow=oldOverflow;active=false;document.dispatchEvent(new Event('cinematicchange'));if(oldFocus&&oldFocus.isConnected&&oldFocus!==document.body)oldFocus.focus({preventScroll:true});else document.querySelector('#home .btn')?.focus({preventScroll:true})}
 function endIntro(){if(!active||intro.classList.contains('leaving'))return;generation++;resetTimers();intro.classList.add('leaving');if(RM)finishIntro();else endTimer=setTimeout(finishIntro,930)}
 function readyImage(id){const css=getComputedStyle($(id)).backgroundImage;const url=css.slice(4,-1).replace(/^["']|["']$/g,'');if(!url||css==='none')return Promise.reject(Error('No artwork'));const img=new Image();img.src=url;return typeof img.decode==='function'?img.decode():new Promise((ok,fail)=>{if(img.complete){img.naturalWidth?ok():fail();return}img.onload=ok;img.onerror=fail})}
-function setIntroCopy(kicker,title,sub,mode=''){const copy=$('cin-copy');copy.className='cin-copy'+(mode?' '+mode:'');$('cin-kicker').textContent=kicker;$('cin-title').textContent=title;$('cin-sub').textContent=sub}
+function setIntroCopy(kicker,title,sub,mode='center'){const copy=$('cin-copy');copy.className='cin-copy'+(mode?' '+mode:'');$('cin-kicker').textContent=kicker;$('cin-title').textContent=title;$('cin-sub').textContent=sub}
 async function playIntro(){if(active)return;if(RM){$('home').scrollIntoView({behavior:'instant'});return}const token=++generation;resetTimers();oldFocus=document.activeElement;oldOverflow=document.body.style.overflow;active=true;intro.classList.remove('leaving','running');intro.querySelectorAll('.on,.incoming').forEach(e=>e.classList.remove('on','incoming'));intro.hidden=false;document.body.style.overflow='hidden';backgroundNodes().forEach(e=>e.inert=true);skip.focus({preventScroll:true});document.dispatchEvent(new Event('cinematicchange'));setIntroCopy('UNIVERSAL GAMING NETWORK','UGN STUDIOS','PRESENTS','center');label.textContent='UGN STUDIOS // CONCEPT TEASER';
  const ready=await Promise.race([Promise.all(sceneIds.map(readyImage)).then(()=>true,()=>false),new Promise(resolve=>later(()=>resolve(false),4200))]);if(token!==generation||!active)return;if(!ready){endIntro();return}resetTimers();
  let previous=null;
- function scenic(id,caption,title,sub,mode=''){const old=previous;sceneIds.forEach(key=>$(key).classList.remove('incoming'));$(id).classList.add('incoming','on');previous=id;label.textContent=caption;setIntroCopy(caption,title,sub,mode);if(old&&old!==id)later(()=>$(old).classList.remove('on'),1300)}
+ function scenic(id,caption,title,sub,mode='center'){const old=previous;sceneIds.forEach(key=>$(key).classList.remove('incoming'));$(id).classList.add('incoming','on');previous=id;label.textContent=caption;setIntroCopy(caption,title,sub,mode);if(old&&old!==id)later(()=>$(old).classList.remove('on'),1300)}
  intro.classList.add('running');
- later(()=>scenic('s1','01 / NEW YORK CITY','BEFORE THE FALL','It was just another day in New York.'),2100);
- later(()=>scenic('s2','02 / MANHATTAN','THE OUTBREAK','Then everything changed.'),5100);
- later(()=>scenic('s4','03 / EAST RIVER','THE SILENT CITY','A city of millions. Now fighting to survive.'),8100);
+ later(()=>scenic('s1','01 / NEW YORK CITY','BEFORE THE FALL','It was just another day in New York.','center'),2100);
+ later(()=>scenic('s2','02 / MANHATTAN','THE OUTBREAK','Then everything changed.','center'),5100);
+ later(()=>scenic('s4','03 / EAST RIVER','THE SILENT CITY','A city of millions. Now fighting to survive.','center'),8100);
  later(()=>scenic('s5','04 / NEW YORK AFTER DARK','THE WORLD DIDN’T END.','HUMANITY DID.','center'),11100);
  later(()=>scenic('s3','UGN STUDIOS PRESENTS','PROJECT: EXTINCTION','A UGN STUDIOS GAME','center final'),15100);
  later(endIntro,19500)
