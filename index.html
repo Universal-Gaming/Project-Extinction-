@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Project: Extinction | Official Game Website | UGN Studios</title>
-<meta name="description" content="Discover Project: Extinction, an ambitious Unreal Engine 5 open-world zombie survival game in development by UGN Studios, set within a geographically grounded recreation of New York City.">
+<meta name="description" content="Discover Project: Extinction by UGN Studios: an open-world zombie survival game in development for Unreal Engine 5, targeting real-world-scale New York, exploration, parkour, survival and dynamic infected encounters.">
 <meta property="og:title" content="Project: Extinction | UGN Studios">
 <meta property="og:description" content="The world didn’t end. Humanity did. An Unreal Engine 5 open-world zombie survival game in development by UGN Studios.">
 <meta property="og:image" content="assets/img/hero-rooftop.jpg">
@@ -93,6 +93,44 @@ nav.top ul .mo{display:none}
 #intro #cin-title,#intro #cin-sub,#intro #cin-kicker{display:block;opacity:1;visibility:visible;max-width:100%}
 #intro #cin-title{max-width:min(90vw,24ch)}
 #intro #cin-sub{max-width:min(85vw,46ch)}
+/* Final vision content — uses the established charcoal, amber and red identity. */
+.eyebrow{font:700 .82rem/1.4 "Barlow Condensed",system-ui,sans-serif;letter-spacing:.18em;color:var(--amb);margin-bottom:.7rem;text-transform:uppercase}
+.vision-section .lead{max-width:75ch}
+.vision-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--stl);border:1px solid var(--stl);margin:1.75rem 0 2rem}
+.vision-card{padding:clamp(1.2rem,3vw,2.1rem);background:var(--chr);min-width:0}
+.vision-card h3,.detail-boros h3,.status-grid h3{font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.2;margin-bottom:.6rem}
+.vision-card p,.detail-boros p:not(.eyebrow),.status-grid p,.survival-loop p,.vision-feature p,.vision-callout p:not(.eyebrow){color:#c0beb7;font-size:1rem;line-height:1.65}
+.vision-callout{margin:2rem 0;padding:clamp(1.25rem,3vw,2rem);border-left:3px solid var(--amb);background:rgba(232,155,53,.045)}
+.vision-callout a,.status-grid a{color:var(--amb);text-underline-offset:3px}
+.world-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:2rem 0 0;background:var(--stl);border:1px solid var(--stl)}
+.world-metrics div{padding:1.4rem;background:var(--chr)}
+.world-metrics strong{display:block;font:400 clamp(1.6rem,4vw,3.1rem)/1.15 "Black Ops One",Impact,sans-serif;color:var(--wht)}
+.world-metrics span{display:block;font:700 .78rem "Barlow Condensed",system-ui,sans-serif;letter-spacing:.12em;color:var(--amb);margin-top:.5rem}
+.detail-boros{grid-template-columns:repeat(2,minmax(0,1fr))}
+.detail-boros article{background:var(--chr);padding:clamp(1.2rem,3vw,1.9rem)}
+.detail-boros article:last-child{grid-column:1/-1}
+.subhead{font-size:clamp(1.35rem,2.8vw,2.1rem);margin:3rem 0 .8rem;line-height:1.15}
+.survival-loop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--stl);border:1px solid var(--stl);margin-top:1.5rem}
+.survival-loop article{background:var(--chr);padding:1.2rem;min-width:0}
+.survival-loop span{display:block;color:var(--amb);font:400 2rem "Black Ops One",Impact,sans-serif;margin-bottom:.7rem}
+.survival-loop h3{font-size:1rem;line-height:1.2}
+.survival-loop p{font-size:.93rem}
+.vision-feature{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;border:1px solid var(--stl);background:var(--chr);margin:3rem 0}
+.vision-feature>div:last-child{padding:1.6rem 1.6rem 1.6rem 0}
+.vision-picture{min-height:330px;height:100%;background:center/cover}
+.vision-feature h3{font-size:clamp(1.4rem,2.8vw,2.3rem);margin-bottom:.7rem;line-height:1.1}
+.status-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:2rem 0}
+.status-grid article{border:1px solid var(--stl);background:var(--chr);padding:1.45rem;display:flex;flex-direction:column;align-items:flex-start;gap:.75rem;min-width:0}
+.status-grid a{margin-top:auto}
+.state{font:700 .77rem "Barlow Condensed",system-ui,sans-serif;letter-spacing:.12em;color:var(--amb);border-bottom:1px solid var(--stl);padding-bottom:.4rem}
+.state.available{color:#d0dfba}
+.faq-list{margin:2rem 0;border:1px solid var(--stl);background:var(--chr)}
+.faq-list summary{color:var(--wht);font-weight:600}
+.faq-list details>div{max-width:85ch;color:#c0beb7}
+#vision{background:linear-gradient(180deg,var(--blk),#111315)}
+#faq{background:var(--blk)}
+@media(max-width:920px){.survival-loop{grid-template-columns:repeat(2,minmax(0,1fr))}.status-grid{grid-template-columns:1fr}.vision-feature{grid-template-columns:1fr;gap:0}.vision-feature>div:last-child{padding:1.5rem}.vision-picture{min-height:240px}}
+@media(max-width:600px){.vision-section{padding:4rem 0}.vision-grid,.detail-boros,.world-metrics{grid-template-columns:1fr}.detail-boros article:last-child{grid-column:auto}.survival-loop{grid-template-columns:1fr}.world-metrics div{padding:1rem}.status-grid article{padding:1.1rem}}
 /* hero */
 #home{height:100vh;min-height:620px;display:flex;align-items:flex-end;overflow:hidden;padding:0 0 9vh}
 .bg{position:absolute;inset:-3%;background:center/cover;will-change:transform}
@@ -216,7 +254,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:1.2rem 0}foote
  <a class="mark" href="#home">PROJECT: EXTINCTION</a>
  <button id="mb" aria-label="Open menu" aria-expanded="false" aria-controls="menu">☰</button>
  <ul id="menu">
-  <li><a href="#home">HOME</a></li><li><a href="#world">THE WORLD</a></li><li><a href="#gameplay">GAMEPLAY</a></li><li><a href="#files">OUTBREAK FILES</a></li><li><a href="#media">MEDIA</a></li><li><a href="#development">DEVELOPMENT</a></li><li><a href="#community">COMMUNITY</a></li>
+  <li><a href="#home">HOME</a></li><li><a href="#vision">THE VISION</a></li><li><a href="#world">THE WORLD</a></li><li><a href="#gameplay">GAMEPLAY</a></li><li><a href="#files">OUTBREAK FILES</a></li><li><a href="#media">MEDIA</a></li><li><a href="#development">DEVELOPMENT</a></li><li><a href="#community">COMMUNITY</a></li>
   <li class="mo"><a href="https://universal-gaming.github.io/UGN-Project-Extintion-Map/" target="_blank" rel="noopener">EXPLORE THE CITY ↗</a></li>
   <li class="mo"><a class="dc" href="https://discord.gg/ApxvUYhuGh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>JOIN THE SURVIVORS ↗</a></li>
  </ul>
@@ -232,12 +270,24 @@ footer .links{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:1.2rem 0}foote
   <a class="ugn" href="https://www.universalgaming.us" target="_blank" rel="noopener">UGN STUDIOS PRESENTS</a>
   <h1>PROJECT:<br>EXTINCTION</h1>
   <p class="tagline">THE WORLD DIDN’T END. HUMANITY DID.</p>
-  <p class="lead">The streets you once knew are gone. Civilization has collapsed. Across the ruins of New York City, every decision determines whether you survive another day.</p>
+  <p class="lead">Civilization has fallen. Explore a reimagined New York, fight to stay alive and discover what remains of humanity. An ambitious survival game built around freedom, danger and a city worth remembering.</p>
   <p class="note">An Unreal Engine 5 open-world zombie survival game in development by <a href="https://www.universalgaming.us" target="_blank" rel="noopener">UGN Studios</a>.</p>
   <div class="btns"><a class="btn" id="watch-cinematics" href="#cinematics" hidden>WATCH THE CINEMATICS</a><a class="btn red" href="https://universal-gaming.github.io/UGN-Project-Extintion-Map/" target="_blank" rel="noopener">EXPLORE THE CITY</a><a class="btn dc" href="https://discord.gg/ApxvUYhuGh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>JOIN THE SURVIVORS</a><a class="btn" href="#development">VIEW DEVELOPMENT</a></div>
  </div>
  <p id="hint" aria-hidden="true">MOVE YOUR MOUSE TO EXPERIENCE THE WORLD</p>
 </header>
+
+<section id="vision" class="vision-section"><div class="wrap">
+ <p class="eyebrow">UGN STUDIOS // THE GAME WE ARE BUILDING</p>
+ <h2>THE CITY IS YOUR WORLD.<br>SURVIVAL IS YOUR STORY.</h2>
+ <p class="lead">Project: Extinction is an original open-world zombie survival game in development. Our ambition is to bring the freedom and detail of a believable modern city together with the tension of survival horror, physical movement and meaningful player choice. New York is not a backdrop: it is the world you must learn to navigate, understand and survive.</p>
+ <div class="vision-grid"><article class="vision-card"><span class="eyebrow">01 / GEOGRAPHY</span><h3>A real city, reimagined</h3><p>A continuous five-borough New York at targeted real-world scale, with recognizable streets, landmarks, waterways and contrasting neighborhoods. The catastrophe transforms the city without replacing its geography.</p></article>
+<article class="vision-card"><span class="eyebrow">02 / GAMEPLAY</span><h3>Freedom under pressure</h3><p>Travel on foot or by vehicle, search buildings for useful supplies, find alternative routes and choose when to fight or retreat. Our goal is an interconnected survival experience, not a succession of isolated arenas.</p></article>
+<article class="vision-card"><span class="eyebrow">03 / ATMOSPHERE</span><h3>A world worth exploring</h3><p>Grounded materials, realistic scale, environmental storytelling and changing light and weather. The visual goal is a convincing, lived-in city after the collapse rather than a stylized disaster set.</p></article>
+<article class="vision-card"><span class="eyebrow">04 / PROGRESSION</span><h3>Build a reason to return</h3><p>Recover equipment, develop survival abilities, secure shelter and meet other survivors. We want progress to reflect the choices a player makes, not just the distance they travel.</p></article></div>
+ <div class="vision-callout"><p class="eyebrow">DEVELOPMENT STATUS</p><p>We are developing the geographic foundation and defining the gameplay and art direction. The public world explorer is a separate browser-based research prototype; the Unreal Engine game is the long-term project. Concept films and artwork illustrate intended experiences, not completed systems.</p></div>
+ <div class="btns"><a class="btn red" href="#world">EXPLORE THE WORLD</a><a class="btn" href="#gameplay">DISCOVER THE GAMEPLAY</a><a class="btn" href="#development">FOLLOW DEVELOPMENT</a></div>
+</div></section>
 
 <section class="scene"><div class="bg" style="background-image:url(assets/img/34th-after.jpg)" role="img" aria-label="Concept art: abandoned West 34th Street with overgrown taxis and the Empire State Building at sunset"></div><div class="shade"></div>
  <div class="wrap"><span class="n">SCENE 02 // THE FALLEN STREETS</span><h2>ONE CITY. MILLIONS LOST.<br>NO SECOND CHANCES.</h2><p class="lead">Every avenue is a choice. Scavenge abandoned storefronts, slip past barricades, and find your way through a city that stopped waiting for you.</p></div><span class="cap">Concept artwork. Not gameplay.</span></section>
@@ -250,25 +300,29 @@ footer .links{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:1.2rem 0}foote
 <section class="scene"><div class="bg" style="background-image:url(assets/img/brooklyn-waterfront.jpg)" role="img" aria-label="Concept art: Brooklyn Pier 6 warehouse and Brooklyn Bridge with Manhattan burning across the East River"></div><div class="shade"></div>
  <div class="wrap"><span class="n">SCENE 06 // BROOKLYN WATERFRONT</span><h2>FIVE BOROUGHS.<br>NO WAY OUT.</h2><p class="lead">From the docks of Brooklyn to the towers of Manhattan, the planned world spans the whole city.</p></div><span class="cap">Concept artwork. Not gameplay.</span></section>
 
-<section id="world"><div class="wrap">
- <h2>THE CITY THAT NEVER SLEEPS IS DEAD.</h2>
- <p class="lead">Project: Extinction aims to deliver a geographically grounded, real-world-scale recreation of New York City.</p>
- <ul class="scope"><li>Five boroughs</li><li>About 300 square miles of real-world land geography as reference</li><li>Targeted 1:1 geographic scale</li><li>Connected urban and natural environments</li><li>Road networks and major bridges</li><li>Underground and rooftop exploration</li><li>Neighborhoods, industrial districts and airports</li><li>Recognizable landmarks</li></ul>
- <p class="note">All of the above are development targets, not completed features.</p>
- <div class="boros">
-  <div><h3>Manhattan</h3><p>Dense skyscrapers, rooftop traversal, abandoned offices, financial districts and subway infrastructure.</p></div>
-  <div><h3>Brooklyn</h3><p>Residential communities, waterfronts, warehouses, survivor settlements and contested supply routes.</p></div>
-  <div><h3>Queens</h3><p>Residential neighborhoods, airports, transport infrastructure and commercial districts.</p></div>
-  <div><h3>The Bronx</h3><p>Dense neighborhoods, elevated railways, damaged infrastructure and isolated communities.</p></div>
-  <div><h3>Staten Island</h3><p>Forests, coastal roads, isolated neighborhoods and remote survival locations.</p></div>
+<section id="world" class="vision-section"><div class="wrap">
+ <p class="eyebrow">WORLD DESIGN // FIVE BOROUGHS</p><h2>THE CITY THAT NEVER SLEEPS IS DEAD.</h2>
+ <p class="lead">Our world-building target is a single, continuous, geographically grounded recreation of New York City at 1:1 scale. We want the real street network, terrain, shorelines and landmark relationships to remain recognizable even after the city has changed beyond recognition.</p>
+ <div class="world-metrics"><div><strong>5</strong><span>BOROUGHS IN SCOPE</span></div><div><strong>1:1</strong><span>TARGET GEOGRAPHIC SCALE</span></div><div><strong>~300 mi²</strong><span>REAL NYC LAND AREA REFERENCE</span></div></div>
+ <p class="note">These figures describe the real-world reference and development target, not the current playable area. Full interiors, world detail and accessible routes will be developed and validated incrementally.</p>
+ <div class="boros detail-boros">
+ <article><p class="eyebrow">MANHATTAN</p><h3>The vertical city</h3><p>Dense avenues and skyscrapers, Midtown, the financial district and Central Park. Rooftops, fire escapes and selected interiors offer routes through the city; the subway introduces a more confined form of danger.</p></article>
+<article><p class="eyebrow">BROOKLYN</p><h3>The waterfront and neighborhoods</h3><p>Brick residential blocks, warehouses, piers, industrial yards and major river crossings. Supply routes and survivor shelters could make familiar neighborhoods strategically important.</p></article>
+<article><p class="eyebrow">QUEENS</p><h3>The transport network</h3><p>Residential streets, elevated railway corridors, commercial districts, Flushing Meadows and the JFK and LaGuardia airport areas. An opportunity to vary exploration between busy infrastructure and quieter residential environments.</p></article>
+<article><p class="eyebrow">THE BRONX</p><h3>The city between the rails</h3><p>Apartment complexes, parks, industrial corridors, elevated transport and neighborhood streets. We want local landmarks and terrain to give the borough its own identity rather than reuse Manhattan scenery.</p></article>
+<article><p class="eyebrow">STATEN ISLAND</p><h3>Beyond the dense city</h3><p>Suburban homes, woodland, coastal roads, ferry infrastructure and more isolated areas. Longer journeys, sparse resources and natural terrain offer a different kind of survival challenge.</p></article>
  </div>
- <div class="cta"><h2 style="font-size:clamp(1.6rem,4vw,2.8rem)">EXPLORE THE REAL WORLD PROJECT</h2><p class="lead">Discover the separate interactive New York City environment being developed as part of Project: Extinction’s geographic world-building research.</p>
-  <div class="btns"><a class="btn red" href="https://universal-gaming.github.io/UGN-Project-Extintion-Map/" target="_blank" rel="noopener">EXPLORE THE CITY</a></div>
-  <p class="note">Interactive geographic development preview. Not representative of final Unreal Engine gameplay.</p></div>
+ <h3 class="subhead">A CITY ABOVE AND BELOW GROUND</h3>
+ <div class="vision-grid"><article class="vision-card"><span class="eyebrow">STREET LEVEL</span><h3>Routes that make sense</h3><p>Real roads, intersections, sidewalks, bridges and public spaces form the geographic framework. Damaged infrastructure and environmental obstacles are intended to change how players use those routes.</p></article>
+<article class="vision-card"><span class="eyebrow">VERTICAL</span><h3>A second layer of exploration</h3><p>Selected rooftops, stairwells, fire escapes and building interiors should create options for movement and observation. Access will depend on level design, gameplay needs and streaming limits.</p></article>
+<article class="vision-card"><span class="eyebrow">UNDERGROUND</span><h3>A world beneath the world</h3><p>Subway stations, service tunnels and underground spaces are planned as distinctive exploration environments. Darkness, limited visibility, water and narrow passages can change the way players approach danger.</p></article>
+<article class="vision-card"><span class="eyebrow">WATERFRONT</span><h3>The edges of the city</h3><p>Piers, ferry terminals, rivers, industrial facilities and bridges are part of the geographic target. Flooding and water traversal are design areas to prototype rather than guaranteed systems.</p></article></div>
+ <div class="cta"><p class="eyebrow">AVAILABLE DEVELOPMENT PREVIEW</p><h2 style="font-size:clamp(1.6rem,4vw,2.8rem)">EXPLORE THE GEOGRAPHIC WORLD PROJECT</h2><p class="lead">Try the separate WebGPU New York explorer to see the foundation for our city research. It helps us investigate geographic accuracy, world streaming and rendering at scale. It is not an Unreal Engine build of Project: Extinction.</p>
+ <div class="btns"><a class="btn red" href="https://universal-gaming.github.io/UGN-Project-Extintion-Map/" target="_blank" rel="noopener">EXPLORE THE CITY</a><a class="btn" href="https://github.com/Universal-Gaming/UGN-Project-Extintion-Map" target="_blank" rel="noopener">WORLD DEVELOPMENT SOURCE</a></div><p class="note">Browser and hardware compatibility vary. Detailed citywide coverage remains under development.</p></div>
 </div></section>
 
 <section id="fall" style="background:var(--chr)"><div class="wrap">
- <h2>THE FALL OF NEW YORK</h2><p class="lead">Same street. Same skyline. Drag to see what was lost.</p>
+ <p class="eyebrow">BEFORE / AFTER // ENVIRONMENTAL STORYTELLING</p><h2>THE FALL OF NEW YORK</h2><p class="lead">The world began as a recognizable modern city. In our fictional setting, a catastrophic event and a spreading infection interrupt everyday life and leave survivors searching for answers. Drag the divider to compare two concept views of the same street.</p>
  <div class="cmp" id="cmp" role="slider" tabindex="0" aria-label="Before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
   <img src="assets/img/34th-before.jpg" alt="Concept art: West 34th Street before the outbreak, busy with taxis and pedestrians at sunset" loading="lazy">
   <img class="aft" src="assets/img/34th-after.jpg" alt="Concept art: the same street after the outbreak, abandoned and overgrown" loading="lazy">
@@ -276,25 +330,32 @@ footer .links{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:1.2rem 0}foote
  </div><p class="note">Concept artwork. Not gameplay.</p>
 </div></section>
 
-<section id="gameplay"><div class="wrap">
- <h2>GAMEPLAY VISION</h2><p class="lead">Every system below is planned or under development.</p>
- <div class="feat">
-  <div><h3>Open-world survival</h3><p>A massive urban world where resources are limited and danger is unpredictable.</p></div>
-  <div><h3>Parkour and vertical exploration</h3><p>Traverse rooftops, climb structures and find alternative routes.</p></div>
-  <div><h3>Dynamic infected</h3><p>Planned behavior shaped by environment and player activity.</p></div>
-  <div><h3>Vehicle exploration</h3><p>Discover, restore and drive vehicles across the road network.</p></div>
-  <div><h3>Scavenging and crafting</h3><p>Food, medicine, equipment and materials from abandoned locations.</p></div>
-  <div><h3>Shelter construction</h3><p>Establish safe locations and fortify them.</p></div>
-  <div><h3>Dynamic weather</h3><p>Rain, thunderstorms, fog and changing conditions.</p></div>
-  <div><h3>Day and night survival</h3><p>Visibility, danger and infected activity change with the hour.</p></div>
-  <div><h3>Survivor communities</h3><p>Competing groups with their own beliefs and alliances.</p></div>
-  <div><h3>Combat and progression</h3><p>Build skills and gear for an increasingly dangerous city.</p></div>
-  <div><h3>Environmental exploration</h3><p>Hospitals, tunnels, skyscrapers, warehouses, malls and neighborhoods.</p></div>
- </div>
+<section id="gameplay" class="vision-section"><div class="wrap">
+ <p class="eyebrow">GAMEPLAY // DESIGN TARGETS</p><h2>EVERY DECISION HAS A COST.</h2><p class="lead">We want the freedom of a modern open-world game, the movement and intensity of urban zombie survival, and a world where every journey can tell a different story. The systems below describe the intended direction; their exact mechanics and scope depend on prototyping and testing.</p>
+ <h3 class="subhead">THE SURVIVAL LOOP</h3>
+ <div class="survival-loop"><article><span>01</span><h3>PREPARE</h3><p>Check supplies, choose equipment and plan a route from shelter.</p></article><article><span>02</span><h3>EXPLORE</h3><p>Navigate streets, interiors, rooftops and alternative routes.</p></article><article><span>03</span><h3>SCAVENGE</h3><p>Search for useful food, water, medicine, fuel and materials.</p></article><article><span>04</span><h3>ADAPT</h3><p>Avoid or confront danger, respond to changing conditions and decide when to turn back.</p></article><article><span>05</span><h3>RECOVER</h3><p>Return to shelter, repair equipment and plan the next expedition.</p></article></div>
+ <h3 class="subhead">MOVEMENT, COMBAT &amp; THE INFECTED</h3>
+ <div class="vision-grid"><article class="vision-card"><span class="eyebrow">TRAVERSAL</span><h3>Move with purpose</h3><p>We plan to explore responsive walking, sprinting, climbing, vaulting and ledge traversal. Building routes should reward observation and practice, with animation and collision tuned for believable movement.</p></article>
+<article class="vision-card"><span class="eyebrow">COMBAT</span><h3>Choose your fight</h3><p>Melee, ranged combat, stealth, dodging and physical reactions are design targets. We want encounters where positioning, equipment condition and limited resources matter as much as firepower.</p></article>
+<article class="vision-card"><span class="eyebrow">INFECTED AI</span><h3>Danger that reacts to you</h3><p>The infected are intended to respond to sight, sound and movement. Different encounter patterns, groups and threats at night are being considered, with scalable AI and animation complexity tested before expanding.</p></article>
+<article class="vision-card"><span class="eyebrow">INTERACTION</span><h3>Physical, believable encounters</h3><p>Contextual animation and motion alignment are candidates for grabs, escapes and close-range encounters. The goal is readable, responsive gameplay without pretending that every cinematic animation is already implemented.</p></article></div>
+ <h3 class="subhead">SURVIVING AFTER THE FALL</h3>
+ <div class="vision-grid"><article class="vision-card"><span class="eyebrow">SUPPLIES</span><h3>Search what remains</h3><p>Apartments, stores, hospitals, warehouses and infrastructure can become sources of different supplies. Planned inventory and resource systems should make the decision to carry, use or leave an item meaningful.</p></article>
+<article class="vision-card"><span class="eyebrow">CRAFTING</span><h3>Make do with what you find</h3><p>Repair and adapt equipment using scavenged materials and tools. We want workbenches and shelter preparation to support exploration, with recipe complexity determined by playtesting.</p></article>
+<article class="vision-card"><span class="eyebrow">HEALTH</span><h3>Stay alive, not invincible</h3><p>Food, hydration, fatigue, injuries and treatment are survival design areas. The exact balance will be tuned to create meaningful decisions rather than repetitive chores.</p></article>
+<article class="vision-card"><span class="eyebrow">SHELTER</span><h3>Create a place to return to</h3><p>Safehouses and survivor camps are intended to offer storage, preparation and recovery. Fortification, generators, water collection and farming are concepts to evaluate as part of longer-term progression.</p></article>
+<article class="vision-card"><span class="eyebrow">VEHICLES</span><h3>The road is an opportunity</h3><p>The vehicle vision includes driving across connected streets, finding usable transport, fuel and repair resources. Handling, collision, damage and vehicle persistence require dedicated development and testing.</p></article>
+<article class="vision-card"><span class="eyebrow">ENVIRONMENT</span><h3>Read the world around you</h3><p>A day/night cycle, rain, fog and storms could change visibility, atmosphere and encounter choices. Seasonal environments and flooding are art and gameplay concepts, not confirmed launch features.</p></article></div>
+ <div class="vision-feature"><div class="vision-picture" style="background-image:url(assets/img/central-park.jpg)" role="img" aria-label="Concept artwork of an overgrown Central Park quarantine camp"></div><div><p class="eyebrow">THE HUMAN SIDE OF SURVIVAL</p><h3>NOT EVERY THREAT IS INFECTED.</h3><p>Survivor communities, alliances, trade and competing priorities could give the city a human dimension. We want players to encounter people with reasons to help, hide or protect what they have, and for missions and environmental clues to reveal how the city changed.</p><p class="note">Community interactions, reputation, progression and mission structure remain design targets.</p></div></div>
+ <h3 class="subhead">PLAY YOUR WAY</h3>
+ <div class="vision-grid"><article class="vision-card"><span class="eyebrow">SOLO</span><h3>A personal survival experience</h3><p>The design is centered on the ability to explore and survive at your own pace, choosing the risks and routes you take.</p></article>
+<article class="vision-card"><span class="eyebrow">COOPERATIVE</span><h3>Survive together</h3><p>Cooperative play is a direction we want to investigate. Networking, shared world state, AI synchronization and persistence need validation before any supported player count or multiplayer mode can be promised.</p></article>
+<article class="vision-card"><span class="eyebrow">CHARACTER</span><h3>Make survival your own</h3><p>Character appearance, clothing, equipment and skills are progression concepts. Exact customization options and camera modes have not been finalized.</p></article></div>
+ <div class="vision-callout"><p class="eyebrow">OUR DESIGN PRINCIPLE</p><p>Make the core movement, exploration and survival systems enjoyable in a small playable area first. Expand only when the systems are reliable enough to support a larger world.</p></div>
 </div></section>
 
 <section id="files" style="background:var(--chr)"><div class="wrap">
- <h2>PROJECT: EXTINCTION — CLASSIFIED ARCHIVE</h2><p class="note">Fictional game content. Not a real emergency communication.</p>
+ <p class="eyebrow">SURVIVOR-NET // IN-UNIVERSE TRANSMISSIONS</p><h2>PROJECT: EXTINCTION — CLASSIFIED ARCHIVE</h2><p class="lead">The catastrophe leaves a trail of broken transmissions, conflicting reports and unanswered questions. Explore early fragments of the fictional setting below. These are atmospheric story concepts, not a finalized campaign or a real emergency communication.</p><p class="note">Open a file or type <strong>help</strong> in the interactive fictional terminal to explore the archive. Names, events and details may change during story development.</p>
  <div class="term">
   <details><summary>FILE 001 // INITIAL INCIDENT</summary><div>[03:14 EST] Seismic event reported beneath <span class="rd">Lower Manhattan</span>. Unit <span class="rd">4-Bravo</span> out of contact at 03:41.</div></details>
   <details><summary>FILE 002 // EMERGENCY BROADCAST</summary><div>[05:50 EST] “Remain indoors. Do not approach anyone showing signs of <span class="rd">fever</span>.” Broadcast repeated 212 times.</div></details>
@@ -311,25 +372,37 @@ footer .links{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:1.2rem 0}foote
  </div>
 </div></section>
 
-<section class="tech"><div class="wrap">
- <h2>A WORLD BUILT TO FEEL REAL.</h2>
- <p class="cond" style="color:var(--amb)">IN DEVELOPMENT BY <a href="https://www.universalgaming.us" target="_blank" rel="noopener">UGN STUDIOS</a></p>
- <p class="lead" style="margin-top:1rem">Project: Extinction is being designed for Unreal Engine 5. Planned technology includes Nanite virtualized geometry, Lumen global illumination, World Partition, Large World Coordinates, procedural world-building, geographic terrain development, advanced materials, character animation, dynamic lighting, large-scale world streaming, detailed urban architecture and advanced infected behavior.</p>
- <p class="note">No performance figures have been published. Planned technology is subject to change.</p>
+<section class="tech vision-section" id="technology"><div class="wrap">
+ <p class="eyebrow">TECHNOLOGY // UNREAL ENGINE 5</p><h2>A WORLD BUILT TO FEEL REAL.</h2>
+ <p class="lead">Our intended game engine is Unreal Engine 5. The technical goal is to balance realistic urban environments and responsive gameplay with the practical constraints of building a large, streamed world. These engine technologies are candidates, not a list of completed integrations.</p>
+ <div class="vision-grid"><article class="vision-card"><span class="eyebrow">WORLD PARTITION / LWC</span><h3>Stream a large world</h3><p>Explore World Partition, large world coordinates, geographic alignment and hierarchical levels of detail to load relevant areas instead of keeping an entire city resident.</p></article>
+<article class="vision-card"><span class="eyebrow">NANITE / LUMEN</span><h3>Believable visuals</h3><p>Evaluate detailed geometry, realistic material response, indirect lighting and reflections against frame-time and memory budgets on target hardware.</p></article>
+<article class="vision-card"><span class="eyebrow">PCG / GIS</span><h3>Build from geography</h3><p>Use geographic data, procedural placement and reusable environment kits to establish roads, terrain and building coverage. Recognizable landmarks and important gameplay spaces require careful review and authored detail.</p></article>
+<article class="vision-card"><span class="eyebrow">CHAOS / NIAGARA</span><h3>Physical atmosphere</h3><p>Investigate vehicle physics, collision and selective environmental effects such as smoke, rain and fire. Simulation complexity and destructibility will be limited by gameplay and performance needs.</p></article>
+<article class="vision-card"><span class="eyebrow">ANIMATION / AI</span><h3>Responsive encounters</h3><p>Evaluate motion matching, motion warping, contextual animation and scalable AI techniques. Crowd and infected density will depend on actual profiling rather than a fixed promotional number.</p></article>
+<article class="vision-card"><span class="eyebrow">PERFORMANCE / QA</span><h3>Earn the scale</h3><p>Measure loading time, frame-time consistency, streaming, memory and input response. A stable small-scale experience and repeatable benchmarks come before larger content commitments.</p></article></div>
+ <p class="note">No final Unreal Engine hardware requirements, frame-rate targets guaranteed to players, platform availability or release performance figures have been announced.</p>
 </div></section>
 
-<section id="development"><div class="wrap">
- <h2>DEVELOPMENT ROADMAP</h2><p class="lead">Planned milestones from UGN Studios. No dates have been announced.</p>
- <div class="road">
-  <details open><summary>Phase 01 — Foundations</summary><div>Game design, geographic research, Unreal Engine experimentation and technical architecture.</div></details>
-  <details><summary>Phase 02 — World Development</summary><div>New York City geography, terrain, roads, borough divisions and world streaming.<div class="btns"><a class="btn" href="https://universal-gaming.github.io/UGN-Project-Extintion-Map/" target="_blank" rel="noopener">EXPLORE THE CITY</a></div></div></details>
-  <details><summary>Phase 03 — Core Gameplay</summary><div>Movement, camera, traversal, interaction and survival mechanics.</div></details>
-  <details><summary>Phase 04 — The Infection</summary><div>Infected characters, behavior, combat and environmental threats.</div></details>
-  <details><summary>Phase 05 — The Living World</summary><div>Vehicles, survivor communities, weather, shelters and progression.</div></details>
-  <details><summary>Phase 06 — Alpha Development</summary><div>Optimization, gameplay testing and community feedback.</div></details>
-  <details><summary>Phase 07 — Beyond Extinction</summary><div>Expanded content, storytelling and continued development.</div></details>
+<section id="development" class="vision-section"><div class="wrap">
+ <p class="eyebrow">DEVELOPMENT // TRANSPARENT PROGRESS</p><h2>BUILDING EXTINCTION, ONE SYSTEM AT A TIME.</h2><p class="lead">A city of this scale is an ambitious long-term undertaking. Our approach is to validate geography and technology, build a small playable survival experience and expand when the foundations are proven. We will separate what is available today from the gameplay we intend to build.</p>
+ <div class="status-grid">
+ <article><span class="state available">AVAILABLE NOW</span><h3>Official project website</h3><p>Cinematic opening, concept artwork, motion gallery, world preview links and development information. The images and films show art direction rather than finished gameplay.</p><a href="#media">View the media library</a></article>
+ <article><span class="state research">TECHNICAL PROTOTYPE</span><h3>Interactive New York explorer</h3><p>A separate WebGPU research project based on the MIT-licensed Slop New York engine. The protected Working Edition, Build 71, was reported playable on one Windows/Firefox/RTX 4060 laptop configuration. Detailed five-borough coverage is incomplete.</p><a href="https://universal-gaming.github.io/UGN-Project-Extintion-Map/" target="_blank" rel="noopener">Open the geographic project</a></article>
+ <article><span class="state planned">IN DEVELOPMENT / DESIGN</span><h3>The Unreal Engine game</h3><p>The intended survival game brings together the city, movement, infected, vehicles and survival mechanics. A complete public Unreal Engine gameplay build has not been announced.</p><a href="#gameplay">Read the gameplay vision</a></article>
  </div>
- <div class="journal" id="journal"><h3>Development journal</h3><p class="cond" style="color:var(--amb);font-size:.8rem">COMMUNITY ANNOUNCEMENT // DECEMBER 2026</p><p style="color:#b8b6ae">The official Project: Extinction concept artwork is now public. This expanding collection sets the visual target for the game. As development continues, UGN Studios plans to recreate them in Unreal Engine from the same camera angles.</p></div>
+ <div class="vision-callout"><p class="eyebrow">DOCUMENTED GEOGRAPHIC PROGRESS // BUILD 138</p><p>A documented browser development checkpoint generated 356 populated geographic tiles, with 34,923 building records and 11,020 street records (records may overlap between tiles). All 264 unit tests passed at that checkpoint. Hosted GPU gameplay tests did not pass, and the experimental checkpoint was not promoted over the protected Working Edition. These are research milestones, not completed Unreal Engine content or a promise of citywide playability.</p><p class="note">Source: <a href="https://github.com/Universal-Gaming/UGN-Project-Extintion-Map#build-138--fixed-camera-and-brooklyn-checkpoint" target="_blank" rel="noopener">World project development README</a>. Earlier documented checkpoint; not a claim that this is the latest build.</p></div>
+ <h3 class="subhead">OUR DEVELOPMENT ROADMAP</h3><p class="lead">These are proposed milestones, not release dates or a guarantee that every feature will ship. Phases can overlap and change as testing reveals the right scope.</p>
+ <div class="road">
+ <details open><summary>Phase 01 — Foundations</summary><div>Geographic research, visual direction, learning and experimenting with Unreal Engine, data pipeline, licensing and project structure. Success means a reproducible development foundation.</div></details>
+<details><summary>Phase 02 — World development</summary><div>Establish georeferenced terrain, streets, buildings and borough divisions; test streamed sections and representative landmarks. Expand coverage with measured performance and geographic review.</div></details>
+<details><summary>Phase 03 — Core gameplay</summary><div>Build a small playable vertical slice with movement, camera, collision, interaction, inventory and basic survival. Establish the gameplay feel before increasing world size.</div></details>
+<details><summary>Phase 04 — The infection</summary><div>Prototype infected detection, navigation, combat, animations and varied encounter design. Test AI behavior and performance before increasing density.</div></details>
+<details><summary>Phase 05 — The living world</summary><div>Evaluate vehicle handling, weather, shelter systems, survivor interactions, resource progression and persistence. Investigate cooperative networking where feasible.</div></details>
+<details><summary>Phase 06 — Alpha development</summary><div>Integrate proven systems, profile CPU/GPU and memory, address stability, accessibility and usability, then define a realistic community testing scope.</div></details>
+<details><summary>Phase 07 — Beyond extinction</summary><div>Expand areas and content only as validated systems permit. Release planning, supported platforms, pricing and additional modes will be announced when determined.</div></details>
+ </div>
+ <div class="journal" id="journal"><p class="eyebrow">DEVELOPMENT JOURNAL // DECEMBER 2026</p><h3>Introducing the expanded visual development library</h3><p>Explore 51 displayed concept artworks covering the city before and after the catastrophe, airports, hospitals, neighborhoods, underground routes, camps, workshops and survivor activities. The cinematic archive contains short concept films and motion studies. We use this material to communicate the intended atmosphere and guide future environment development; it is not a gallery of finished in-engine screenshots.</p><div class="btns"><a class="btn" href="#media">EXPLORE THE CONCEPT ART</a><a class="btn" href="#technology">READ THE TECHNICAL VISION</a></div></div>
 </div></section>
 
 <section id="media" style="background:var(--chr)"><div class="wrap">
@@ -342,10 +415,20 @@ footer .links{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:1.2rem 0}foote
  <h3 id="art-heading">CONCEPT ART</h3><p class="lead">Explore the visual development library: environments, survivor activities and the atmosphere we aim to create. AI-generated concept artwork, not in-engine screenshots.</p><div class="filters" id="flt" aria-label="Artwork categories"></div><p class="note" id="gallery-count" aria-live="polite"></p><div class="gal" id="gal"></div><div class="btns" style="justify-content:center"><button class="btn" id="gallery-more" type="button" hidden>LOAD MORE ARTWORK</button></div>
 </div></section>
 
+<section id="faq" class="vision-section"><div class="wrap"><p class="eyebrow">PROJECT BRIEFING // FREQUENTLY ASKED QUESTIONS</p><h2>WHAT YOU NEED TO KNOW.</h2><div class="faq-list">
+<details><summary>What is Project: Extinction?</summary><div>An original open-world zombie survival game in development by UGN Studios. The design combines the freedom and detail of a modern open-world city with urban traversal, combat, scavenging and survival. The city is based on New York rather than a fictional substitute.</div></details>
+<details><summary>Will the entire city be playable?</summary><div>The target is a continuous, 1:1 geographic recreation of all five boroughs. That is a world-building ambition, not a completed map. Building detail, accessible interiors, underground areas and playable boundaries depend on production and testing.</div></details>
+<details><summary>Is the browser explorer the game?</summary><div>No. It is a separate WebGPU technical project for geographic research, rendering and streaming. The intended survival game is being developed around Unreal Engine 5; the two are not interchangeable.</div></details>
+<details><summary>Are the trailers and screenshots actual gameplay?</summary><div>The current cinematic films, motion studies and artwork are visual concepts. They communicate atmosphere and possible player experiences. We will identify real in-engine footage separately when it is available.</div></details>
+<details><summary>Will there be multiplayer or co-op?</summary><div>Cooperative survival is a design direction to investigate. A player count, networking model, online services and supported modes have not been finalized.</div></details>
+<details><summary>When will the game release, and on what platforms?</summary><div>No release date, final platforms, price or minimum system requirements have been announced. The project is in development, and we want to establish a reliable playable foundation before making release commitments.</div></details>
+<details><summary>Can I help or follow development?</summary><div>Join the UGN Studios community to discuss the project, share feedback on the art direction and follow development updates. Access to future tests will be announced through official project channels if and when those tests are ready.</div></details>
+</div><div class="btns"><a class="btn red" href="#community">JOIN THE COMMUNITY</a><a class="btn" href="#development">VIEW DEVELOPMENT STATUS</a></div></div></section>
+
 <section id="community"><div class="bg" style="background-image:url(assets/img/night-skyline.jpg)" role="img" aria-label="Concept art: New York City at night with fires burning across the skyline"></div><div class="shade"></div>
  <div class="wrap"><p class="sig">IF ANYONE IS STILL OUT THERE… YOU ARE NOT ALONE.</p>
   <h2 style="margin-top:1.5rem">HUMANITY’S LAST HOPE IS YOU.</h2>
-  <p class="lead" style="margin:auto">The world is gone. Civilization has fallen. But the story isn’t over. Join the Project: Extinction community and follow UGN Studios as we build an ambitious new open-world survival experience.</p>
+  <p class="lead" style="margin:auto">The world is gone. Civilization has fallen. But the story isn’t over. Follow the development journey, share feedback on the city and survival concepts, and join the community as UGN Studios works toward the first playable Unreal Engine survival experience.</p>
   <div class="btns" style="justify-content:center"><a class="btn dc" href="https://discord.gg/ApxvUYhuGh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>JOIN THE SURVIVORS</a><a class="btn" href="https://universal-gaming.github.io/UGN-Project-Extintion-Map/" target="_blank" rel="noopener">EXPLORE THE CITY</a><a class="btn" href="https://www.universalgaming.us" target="_blank" rel="noopener">VISIT UGN STUDIOS</a></div>
   <p class="cond" style="margin-top:3rem;color:var(--ash)">SURVIVAL IS ONLY THE BEGINNING. IN DEVELOPMENT — RELEASE DATE TO BE ANNOUNCED.</p></div></section>
 
@@ -355,7 +438,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:1.2rem 0}foote
  <a class="ugn" href="https://www.universalgaming.us" target="_blank" rel="noopener">UGN STUDIOS</a>
  <p style="font-family:'Black Ops One';color:var(--wht);margin-top:1rem">PROJECT: EXTINCTION</p>
  <p>An original open-world survival game in development by UGN Studios, part of Universal Gaming Network.</p>
- <div class="links"><a href="https://www.universalgaming.us" target="_blank" rel="noopener">UGN Studios</a><a href="https://www.universalgaming.us" target="_blank" rel="noopener">Official Website</a><a href="https://universal-gaming.github.io/UGN-Project-Extintion-Map/" target="_blank" rel="noopener">Interactive World Project</a><a href="#journal">Development Updates</a><a href="https://discord.gg/ApxvUYhuGh" target="_blank" rel="noopener">Discord Community</a><a href="#media">Media Gallery</a><button class="replay" id="replay">Replay intro</button></div>
+ <div class="links"><a href="https://www.universalgaming.us" target="_blank" rel="noopener">UGN Studios</a><a href="https://www.universalgaming.us" target="_blank" rel="noopener">Official Website</a><a href="https://universal-gaming.github.io/UGN-Project-Extintion-Map/" target="_blank" rel="noopener">Interactive World Project</a><a href="#vision">Game Vision</a><a href="#technology">Technology</a><a href="#journal">Development Updates</a><a href="#faq">FAQ</a><a href="https://discord.gg/ApxvUYhuGh" target="_blank" rel="noopener">Discord Community</a><a href="#media">Media Gallery</a><button class="replay" id="replay">Replay intro</button></div>
  <p><small>Project: Extinction is currently in development. Concept artwork, planned gameplay mechanics, world scope and technical features are subject to change. Interactive geographic previews and concept environments do not represent final Unreal Engine gameplay.</small></p>
 </div></footer>
 
