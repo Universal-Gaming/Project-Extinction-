@@ -1,0 +1,73 @@
+name: Native website apps
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/**'
+      - '.github/workflows/native-apps.yml'
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: apps/windows
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --check main.cjs
+      - run: npm run build
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: apps/windows/dist/Project-Extinction-Windows.exe
+          if-no-files-found: error
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - run: gradle -p apps/android :app:assembleDebug
+      - run: cp apps/android/app/build/outputs/apk/debug/app-debug.apk Project-Extinction-Android.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: Project-Extinction-Android.apk
+          if-no-files-found: error
+  publish:
+    needs: [windows, android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+          path: release
+      - run: |
+          cd release
+          test -s Project-Extinction-Windows.exe
+          test -s Project-Extinction-Android.apk
+          sha256sum *.exe *.apk > SHA256SUMS.txt
+      - run: |
+          if gh release view native-apps --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload native-apps release/* --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create native-apps release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Project Extinction website apps" --notes "Website companion apps. Windows installer is unsigned; Android is a debug-signed preview."
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
