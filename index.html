@@ -54,8 +54,10 @@ nav.top ul .mo{display:none}
 #intro{position:fixed;inset:0;z-index:100;background:#08090b;overflow:hidden;opacity:1;transition:opacity .9s ease;isolation:isolate;touch-action:none}
 #intro[hidden]{display:none!important}
 #intro.leaving{opacity:0;pointer-events:none}
-#intro .shot{position:absolute;inset:0;background:center/cover;opacity:0;transform:scale(1.035);transition:opacity 1.25s ease,transform 12s linear;will-change:opacity,transform}
-#intro .shot.on{opacity:1;transform:scale(1.10)}
+#intro .shot{position:absolute;inset:0;background:center/cover;opacity:0;transform:scale(1.035);transition:opacity 1.25s ease,transform 14s linear;will-change:opacity,transform}
+#intro .shot.on{opacity:1;transform:scale(1.085)}
+#intro .shot{z-index:0}#intro .shot.incoming{z-index:1}#intro .t,#intro .bc{z-index:2}#intro .ctrl,#intro .cin-label,#intro .cin-track{z-index:3}
+#intro .cin-label{text-shadow:0 2px 10px #000}#intro .t#t3{background:linear-gradient(90deg,rgba(8,9,11,.64),rgba(8,9,11,.12),rgba(8,9,11,.45))}
 #intro .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,9,11,.8),transparent 36%,transparent 70%,rgba(8,9,11,.5))}
 #intro .bc{position:absolute;left:clamp(1rem,5vw,4rem);right:clamp(1rem,5vw,4rem);bottom:19%;padding:1rem 1.25rem;text-align:left;color:var(--amb);font:700 clamp(.9rem,2vw,1.25rem) "Barlow Condensed",sans-serif;letter-spacing:.16em;background:rgba(8,9,11,.86);border-left:3px solid var(--red);opacity:0;transform:translateY(12px);transition:opacity .65s ease,transform .65s ease}
 #intro .bc.on{opacity:1;transform:none}
@@ -66,7 +68,7 @@ nav.top ul .mo{display:none}
 #intro .cin-label{position:absolute;left:1.5rem;bottom:calc(env(safe-area-inset-bottom,0px) + 2rem);font:700 .75rem "Barlow Condensed",sans-serif;letter-spacing:.18em;color:#d2d1cc;max-width:48%}
 #intro .cin-track{position:absolute;bottom:0;left:0;right:0;height:3px;background:#303034}
 #intro .cin-progress{height:100%;width:100%;background:var(--amb);transform-origin:left;transform:scaleX(0)}
-#intro.running .cin-progress{transform:scaleX(1);transition:transform 12.5s linear}
+#intro.running .cin-progress{transform:scaleX(1);transition:transform 15s linear}
 #home .bg{transition:transform .35s ease-out}
 /* hero */
 #home{height:100vh;min-height:620px;display:flex;align-items:flex-end;overflow:hidden;padding:0 0 9vh}
@@ -145,6 +147,22 @@ footer{border-top:1px solid var(--stl);padding:3rem 0 calc(env(safe-area-inset-b
 footer .links{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:1.2rem 0}footer .links a{text-decoration:none}footer .links a:hover{color:var(--wht)}
 .replay{background:none;border:0;color:var(--ash);text-decoration:underline;cursor:pointer;font:inherit}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.scene .wrap{opacity:1;transform:none}.scene .bg{transform:none}}
+/* cinematic library */
+#cinematics[hidden],#watch-cinematics[hidden]{display:none!important}
+#cinematics{margin:3rem 0 4rem}
+.cine-heading{display:flex;align-items:end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.cine-heading h3{font-size:clamp(1.5rem,3vw,2.4rem);margin:0}
+.cine-kicker{color:var(--amb);font:700 .78rem "Barlow Condensed",sans-serif;letter-spacing:.18em}
+.cine-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+.cine-card{background:#0a0c0e;border:1px solid var(--stl);overflow:hidden}
+.cine-card:first-child{grid-column:1/-1}
+.cine-card video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#050506}
+.cine-card:first-child video{max-height:68vh}
+.cine-copy{padding:1rem 1.2rem 1.25rem}
+.cine-copy h4{font-size:1.25rem;margin:.25rem 0;font-family:"Barlow Condensed",sans-serif;letter-spacing:.06em}
+.cine-copy p{color:#b8b6ae;font-size:.9rem}
+.cine-copy a{font-size:.8rem;color:var(--amb)}
+@media(max-width:680px){.cine-grid{grid-template-columns:1fr}.cine-card:first-child{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -154,6 +172,8 @@ footer .links{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:1.2rem 0}foote
  <div class="shot" id="s2" style="background-image:url(assets/img/34th-after.jpg)"></div>
  <div class="bc" id="bc">⚠ EMERGENCY ALERT // SEEK SHELTER IMMEDIATELY // THIS IS NOT A TEST</div>
  <div class="shot" id="s3" style="background-image:url(assets/img/hero-rooftop.jpg)"></div>
+ <div class="shot" id="s4" style="background-image:url(assets/img/brooklyn-waterfront.jpg)"></div>
+ <div class="shot" id="s5" style="background-image:url(assets/img/night-skyline.jpg)"></div>
  <div class="t" id="t1"><span class="ugn" style="font-size:1.4rem">UGN STUDIOS</span><p class="cond" style="font:700 1rem 'Barlow Condensed';letter-spacing:.4em;margin-top:.6rem">PRESENTS</p></div>
  <div class="t" id="t2"><p>THE WORLD DIDN’T END.</p><p style="color:var(--red)">HUMANITY DID.</p></div>
  <div class="t" id="t3"><p style="font-size:clamp(2.4rem,9vw,7rem)">PROJECT: EXTINCTION</p></div>
@@ -185,7 +205,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:1.2rem 0}foote
   <p class="tagline">THE WORLD DIDN’T END. HUMANITY DID.</p>
   <p class="lead">The streets you once knew are gone. Civilization has collapsed. Across the ruins of New York City, every decision determines whether you survive another day.</p>
   <p class="note">An Unreal Engine 5 open-world zombie survival game in development by <a href="https://www.universalgaming.us" target="_blank" rel="noopener">UGN Studios</a>.</p>
-  <div class="btns"><a class="btn red" href="https://universal-gaming.github.io/UGN-Project-Extintion-Map/" target="_blank" rel="noopener">EXPLORE THE CITY</a><a class="btn dc" href="https://discord.gg/ApxvUYhuGh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>JOIN THE SURVIVORS</a><a class="btn" href="#development">VIEW DEVELOPMENT</a></div>
+  <div class="btns"><a class="btn" id="watch-cinematics" href="#cinematics" hidden>WATCH THE CINEMATICS</a><a class="btn red" href="https://universal-gaming.github.io/UGN-Project-Extintion-Map/" target="_blank" rel="noopener">EXPLORE THE CITY</a><a class="btn dc" href="https://discord.gg/ApxvUYhuGh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>JOIN THE SURVIVORS</a><a class="btn" href="#development">VIEW DEVELOPMENT</a></div>
  </div>
  <p id="hint" aria-hidden="true">MOVE YOUR MOUSE TO EXPERIENCE THE WORLD</p>
 </header>
@@ -285,7 +305,12 @@ footer .links{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:1.2rem 0}foote
 
 <section id="media" style="background:var(--chr)"><div class="wrap">
  <h2>MEDIA</h2><p class="lead">Official concept artwork by UGN Studios. It represents the intended visual direction of the game and is not gameplay footage. Trailers and in-engine screenshots will appear here when released.</p>
- <div class="filters" id="flt"></div><div class="gal" id="gal"></div>
+ <div id="cinematics" hidden aria-labelledby="cine-title">
+  <div class="cine-heading"><div><p class="cine-kicker">UGN STUDIOS / MOTION GALLERY</p><h3 id="cine-title">CINEMATIC ARCHIVE</h3></div><span class="cine-kicker">03 TEASERS · 02 MOTION STUDIES</span></div>
+  <p class="lead" style="margin-bottom:1.4rem">A glimpse into the world before and after the outbreak. These short concept films and motion studies establish the intended mood of Project: Extinction; they are not gameplay footage. Some clips contain intense imagery, sudden flashes and audio.</p>
+  <div class="cine-grid" id="cine-grid"></div>
+ </div>
+ <h3>CONCEPT ART</h3><div class="filters" id="flt"></div><div class="gal" id="gal"></div>
 </div></section>
 
 <section id="community"><div class="bg" style="background-image:url(assets/img/night-skyline.jpg)" role="img" aria-label="Concept art: New York City at night with fires burning across the skyline"></div><div class="shade"></div>
@@ -310,25 +335,25 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,$=id=>document.g
 /* intro */
 let timers=[],generation=0,active=false,oldFocus=null,oldOverflow='',endTimer=0;
 const intro=$('intro'),skip=$('skip'),label=$('cin-label');
-const sceneIds=['s1','s2','s3'];
+const sceneIds=['s1','s2','s3','s4','s5'];
 const backgroundNodes=()=>Array.from(document.body.children).filter(e=>e!==intro&&['NAV','HEADER','SECTION','FOOTER','DIV'].includes(e.tagName));
 function resetTimers(){timers.forEach(clearTimeout);timers=[];clearTimeout(endTimer)}
 function later(fn,ms){timers.push(setTimeout(fn,ms))}
 function finishIntro(){intro.hidden=true;intro.classList.remove('leaving','running');backgroundNodes().forEach(e=>e.inert=false);document.body.style.overflow=oldOverflow;active=false;document.dispatchEvent(new Event('cinematicchange'));if(oldFocus&&oldFocus.isConnected&&oldFocus!==document.body)oldFocus.focus({preventScroll:true});else document.querySelector('#home .btn')?.focus({preventScroll:true})}
 function endIntro(){if(!active||intro.classList.contains('leaving'))return;generation++;resetTimers();try{localStorage.setItem('pe_intro','1')}catch(e){}intro.classList.add('leaving');if(RM)finishIntro();else endTimer=setTimeout(finishIntro,930)}
 function readyImage(id){const css=getComputedStyle($(id)).backgroundImage;const url=css.slice(4,-1).replace(/^["']|["']$/g,'');if(!url||css==='none')return Promise.reject(Error('No artwork'));const img=new Image();img.src=url;return typeof img.decode==='function'?img.decode():new Promise((ok,fail)=>{if(img.complete){img.naturalWidth?ok():fail();return}img.onload=ok;img.onerror=fail})}
-async function playIntro(){if(active)return;if(RM){$('home').scrollIntoView({behavior:'instant'});return}const token=++generation;resetTimers();oldFocus=document.activeElement;oldOverflow=document.body.style.overflow;active=true;intro.classList.remove('leaving','running');intro.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));intro.hidden=false;document.body.style.overflow='hidden';backgroundNodes().forEach(e=>e.inert=true);skip.focus({preventScroll:true});document.dispatchEvent(new Event('cinematicchange'));label.textContent='UGN STUDIOS // CONCEPT TEASER';$('t1').classList.add('on');
- const ready=await Promise.race([Promise.all(sceneIds.map(readyImage)).then(()=>true,()=>false),new Promise(resolve=>later(()=>resolve(false),3500))]);if(token!==generation||!active)return;if(!ready){endIntro();return}resetTimers();
+async function playIntro(){if(active)return;if(RM){$('home').scrollIntoView({behavior:'instant'});return}const token=++generation;resetTimers();oldFocus=document.activeElement;oldOverflow=document.body.style.overflow;active=true;intro.classList.remove('leaving','running');intro.querySelectorAll('.on,.incoming').forEach(e=>e.classList.remove('on','incoming'));intro.hidden=false;document.body.style.overflow='hidden';backgroundNodes().forEach(e=>e.inert=true);skip.focus({preventScroll:true});document.dispatchEvent(new Event('cinematicchange'));label.textContent='UGN STUDIOS // CONCEPT TEASER';$('t1').classList.add('on');
+ const ready=await Promise.race([Promise.all(sceneIds.map(readyImage)).then(()=>true,()=>false),new Promise(resolve=>later(()=>resolve(false),4200))]);if(token!==generation||!active)return;if(!ready){endIntro();return}resetTimers();
  const show=id=>$(id).classList.add('on'),hide=id=>$(id).classList.remove('on');
+ let previous=null;
+ function scenic(id,caption){const old=previous;sceneIds.forEach(key=>$(key).classList.remove('incoming'));$(id).classList.add('incoming','on');previous=id;label.textContent=caption;if(old&&old!==id)later(()=>hide(old),1300)}
  intro.classList.add('running');
- later(()=>{hide('t1');show('s1');label.textContent='NEW YORK CITY // BEFORE THE FALL'},900);
- later(()=>{show('bc');label.textContent='EMERGENCY TRANSMISSION'},3400);
- later(()=>{show('s2');hide('bc');label.textContent='NEW YORK CITY // AFTER THE FALL'},5300);
- later(()=>hide('s1'),6700);
- later(()=>show('t2'),7200);
- later(()=>{hide('t2');show('s3');label.textContent='PROJECT: EXTINCTION // CONCEPT TEASER'},9200);
- later(()=>{hide('s2');show('t3')},10100);
- later(endIntro,12500)
+ later(()=>{hide('t1');scenic('s1','01 / NEW YORK CITY • BEFORE THE FALL')},650);
+ later(()=>scenic('s2','02 / MANHATTAN • THE AFTERMATH'),4100);
+ later(()=>scenic('s4','03 / EAST RIVER • THE SILENT CITY'),7200);
+ later(()=>scenic('s5','04 / NEW YORK • AFTER DARK'),9900);
+ later(()=>{scenic('s3','UGN STUDIOS • CINEMATIC CONCEPT');show('t3')},12200);
+ later(endIntro,15000)
 }
 skip.onclick=endIntro;
 $('replay').onclick=()=>{scrollTo({top:0,behavior:'instant'});playIntro()};
@@ -362,6 +387,29 @@ const CMD={help:'status · scan <borough> · decode · survivors · weather · c
 $('tf').onsubmit=e=>{e.preventDefault();const v=tin.value.trim().toLowerCase();tin.value='';if(!v)return;if(v=='clear'){out.textContent='';return}
  let r=CMD[v];if(v.startsWith('scan')){const b=Object.keys(LV).find(k=>v.includes(k));r=b?`Scanning ${b.toUpperCase()}...\nInfected density: ${LV[b]}`:'Usage: scan manhattan | brooklyn | queens | bronx | staten'}
  const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');out.innerHTML+=`\n<b>&gt; ${esc(v)}</b>\n${esc(r||'Unknown command. Type help.')}`;out.scrollTop=1e6};
+/* cinematic archive: enabled by the build only when all uploaded files exist */
+const EXTRA_MEDIA = false;
+if(EXTRA_MEDIA){
+ const library=[
+ ['outbreak','01 / THE OUTBREAK','New York before the catastrophe, the first moments of chaos and the aftermath.','TEASER · 8 SEC',false],
+ ['collapse','02 / THE FALL','The city descends into ruin as the streets become overwhelmed.','TEASER · 8 SEC',false],
+ ['survival','03 / SURVIVAL','A glimpse of survivors and the infected amid the burning streets.','TEASER · 8 SEC',false],
+ ['ugn-night','04 / THE LAST PATROL','UGN night-time motion study: rain, emergency lights and a survivor facing the infected.','MOTION STUDY',true],
+ ['quarantine-night','05 / QUARANTINE','A dark street-level motion study beneath the bridge.','MOTION STUDY',true]
+ ];
+ const grid=$('cine-grid');
+ for(const [file,title,description,kind,motion] of library){
+  const card=document.createElement('article');card.className='cine-card';
+  const video=document.createElement('video');video.controls=true;video.playsInline=true;video.preload='none';video.setAttribute('aria-label',title+' — cinematic concept');video.poster='assets/media/'+file+'.jpg';video.src='assets/media/'+file+'.mp4';if(motion){video.loop=true;video.muted=true}
+  video.addEventListener('play',()=>grid.querySelectorAll('video').forEach(v=>{if(v!==video)v.pause()}));
+  const copy=document.createElement('div');copy.className='cine-copy';
+  const k=document.createElement('span');k.className='cine-kicker';k.textContent=kind;
+  const h=document.createElement('h4');h.textContent=title;const p=document.createElement('p');p.textContent=description;
+  copy.append(k,h,p);if(motion){const link=document.createElement('a');link.href='assets/media/'+file+'.gif';link.textContent='View original animated artwork';link.target='_blank';link.rel='noopener';copy.append(link)}
+  card.append(video,copy);grid.append(card)
+ }
+ $('cinematics').hidden=false;$('watch-cinematics').hidden=false;
+}
 /* gallery */
 const G=[['hero-rooftop','Manhattan Rooftop','Manhattan','Overgrown rooftop overlooking ruined Manhattan at sunset'],['34th-after','West 34th Street','Manhattan','Abandoned 34th Street with the Empire State Building'],['times-square','Times Square','Times Square','Flooded Times Square with shattered billboards'],['subway','59th Street Station','Underground','Abandoned subway platform under emergency lighting'],['central-park','CPK-01 Central Park','Central Park','Military security zone in an overgrown Central Park'],['brooklyn-waterfront','Brooklyn Pier 6','Brooklyn','Brooklyn Bridge and burning Manhattan across the East River'],['night-skyline','The Last Transmission','Manhattan','New York City at night, fires across the skyline'],['34th-before','Before the Fall','Before','West 34th Street before the outbreak']];
 let cur=G,idx=0;const gal=$('gal'),flt=$('flt');
