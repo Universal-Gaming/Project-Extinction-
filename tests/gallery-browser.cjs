@@ -46,7 +46,7 @@ console.log('Ten classified emails, desktop/mobile/standalone, terminal shortcut
 // Counter stays inactive on local builds; simulate production without incrementing real stats.
 for(const p of [page,page2,standalone]){
  assert.equal(await p.locator('#views-badge').getAttribute('src'),null);
- assert((await p.locator('#views-fallback').innerText()).includes('unavailable offline'));
+ assert((await p.locator('#views-fallback').innerText()).includes('Visits: -'));
 }
 const counterPage=await browser.newPage({reducedMotion:'reduce'});
 const host='https://universal-gaming.github.io/Project-Extinction-/';
@@ -58,12 +58,14 @@ await counterPage.route(badgeURL+'?*',route=>{requests++;return route.fulfill({c
 await counterPage.goto(host,{waitUntil:'domcontentloaded'});
 await counterPage.locator('#views-badge').waitFor({state:'visible'});
 assert.equal(requests,1);
+assert.equal(await counterPage.locator('nav #site-views').count(),1);
+assert.equal(await counterPage.locator('footer #site-views').count(),0);
 assert(await counterPage.locator('#views-fallback').isHidden());
-assert((await counterPage.locator('#views-badge').getAttribute('src')).includes('label=Site%20Views%3A'));
+assert((await counterPage.locator('#views-badge').getAttribute('src')).includes('label=Visits%3A'));
 await counterPage.unroute(badgeURL+'?*');
 await counterPage.route(badgeURL+'?*',route=>route.abort());
 await counterPage.reload({waitUntil:'domcontentloaded'});
-await counterPage.waitForFunction(()=>document.querySelector('#views-fallback').textContent.includes('temporarily unavailable'));
+await counterPage.waitForFunction(()=>!document.querySelector('#views-fallback').hidden && document.querySelector('#views-fallback').textContent==='Visits: -');
 assert(await counterPage.locator('#views-badge').isHidden());
 await counterPage.close();
 console.log('Production-only site counter, mock badge rendering and network failure fallback PASS');
