@@ -1,0 +1,9 @@
+package us.universalgaming.extinction;
+import android.app.Activity;import android.os.Bundle;import android.content.Intent;import android.net.Uri;import android.webkit.*;import android.view.View;
+public class MainActivity extends Activity {
+ private WebView web; private static final String HOME="https://universal-gaming.github.io/Project-Extinction-/";
+ private void external(String url){try{Uri u=Uri.parse(url);if("https".equals(u.getScheme())||"http".equals(u.getScheme()))startActivity(new Intent(Intent.ACTION_VIEW,u));}catch(Exception ignored){}}
+ @Override public void onCreate(Bundle b){super.onCreate(b);web=new WebView(this);setContentView(web);web.setBackgroundColor(0xff08090b);WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setMediaPlaybackRequiresUserGesture(true);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);web.setWebChromeClient(new WebChromeClient());web.setWebViewClient(new WebViewClient(){@Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){Uri u=r.getUrl();if("https".equals(u.getScheme())&&"universal-gaming.github.io".equals(u.getHost())&&u.getPath()!=null&&u.getPath().startsWith("/Project-Extinction-/"))return false;external(u.toString());return true;}});web.setDownloadListener((url,ua,cd,mime,len)->external(url));if(b==null)web.loadUrl(HOME);else web.restoreState(b);}
+ @Override protected void onSaveInstanceState(Bundle b){web.saveState(b);super.onSaveInstanceState(b);}
+ @Override public void onBackPressed(){if(web.canGoBack())web.goBack();else super.onBackPressed();}
+}
