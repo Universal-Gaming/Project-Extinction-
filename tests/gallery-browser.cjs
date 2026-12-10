@@ -27,5 +27,21 @@ const question=page2.locator('#faq details').first();await question.locator('sum
 assert(await page2.locator('#development').innerText().then(t=>t.includes('not completed Unreal Engine content')));
 assert.equal(await page2.locator('#gallery-count').textContent(),'Showing 12 of 51 artworks');
 console.log('Expanded content, five boroughs, survival loop, FAQ, status disclosures and mobile gallery PASS');
+// Archive is a connected set of ten fictional recovered emails.
+for(const p of [page,page2,standalone]){
+ const files=p.locator('#archive-mail .archive-file');
+ assert.equal(await files.count(),10);
+ for(let i=0;i<10;i++){const file=files.nth(i);await file.locator('summary').click();assert(await file.evaluate(e=>e.open));assert((await file.locator('.mail-text').innerText()).length>350);assert.equal(await file.locator('.mail-meta dt').count(),4);await file.locator('summary').click()}
+ await p.locator('#archive-mail [data-command="help"]').click();
+ assert((await p.locator('#tout').innerText()).includes('open <001-010>'));
+ async function command(v){await p.locator('#tin').fill(v);await p.locator('#tf button[type="submit"]').click()}
+ await command('morrow');assert((await p.locator('#tout').innerText()).includes('PROJECT MORROW'));
+ await command('quiet');assert((await p.locator('#tout').innerText()).includes('Recovery unconfirmed'));
+ await command('zone g');assert((await p.locator('#tout').innerText()).includes('predates MORROW'));
+ await command('cure');assert((await p.locator('#tout').innerText()).includes('No verified cure'));
+ await command('open 010');assert(await files.nth(9).evaluate(e=>e.open));
+ await command('clear');assert.equal(await p.locator('#tout').textContent(),'');
+}
+console.log('Ten classified emails, desktop/mobile/standalone, terminal shortcuts, hidden clues and file navigation PASS');
 console.log('Gallery count, lazy thumbnails, fullscreen originals, filters and standalone edition PASS');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
