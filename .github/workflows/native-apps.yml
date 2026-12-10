@@ -2,7 +2,7 @@ name: Native website apps
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [development/v1.2.0-immersive]
     paths:
       - 'apps/**'
       - '.github/workflows/native-apps.yml'
@@ -69,10 +69,6 @@ jobs:
           test -s Project-Extinction-Android.apk
           sha256sum *.exe *.apk > SHA256SUMS.txt
       - run: |
-          if gh release view native-apps --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload native-apps release/* --clobber --repo "$GITHUB_REPOSITORY"
-          else
-            gh release create native-apps release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Project Extinction website apps" --notes "Website companion apps. Windows installer is unsigned; Android is a debug-signed preview."
-          fi
+          gh release create "v1.2.0-preview-${GITHUB_RUN_ID}" release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Project Extinction v1.2.0 preview" --notes "Experimental immersive apps; stable native-apps release remains unchanged."
         env:
           GH_TOKEN: ${{ github.token }}
