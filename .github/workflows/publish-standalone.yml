@@ -1,0 +1,64 @@
+name: Publish standalone teaser
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/publish-standalone.yml'
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: extinction-pages
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update standalone and preserve asset-based edition
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          old = 'https://discord.universalgaming.us/'
+          new = 'https://discord.gg/ApxvUYhuGh'
+          root = Path('index.html')
+          standalone = Path('project-extinction-single-file.html')
+          original = root.read_text()
+          content = standalone.read_text().replace(old, new)
+          assert len(content) > 4_400_000 and content.rstrip().endswith('</html>')
+          assert content.count(new) == 5 and old not in content
+          assert content.count('data:image/jpeg;base64,') >= 16
+          if len(original) < 100_000:
+              Path('index-assets.html').write_text(original.replace(old, new))
+          standalone.write_text(content)
+          root.write_text(content)
+          PY
+      - name: Commit verified release files
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html index-assets.html project-extinction-single-file.html
+          if ! git diff --cached --quiet; then
+            git commit -m 'Publish standalone teaser and unify Discord links'
+            git push origin HEAD:main
+          fi
+      - name: Prepare Pages artifact
+        run: |
+          mkdir -p _site
+          cp index.html project-extinction-single-file.html index-assets.html _site/
+          cp -r assets _site/
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: prepare
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
