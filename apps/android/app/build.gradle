@@ -1,4 +1,4 @@
 plugins { id 'com.android.application' }
 android { namespace 'us.universalgaming.extinction'; compileSdk 35
- defaultConfig { applicationId 'us.universalgaming.extinction'; minSdk 24; targetSdk 35; versionCode 2; versionName '1.1.0' }
+ defaultConfig { applicationId 'us.universalgaming.extinction'; minSdk 24; targetSdk 35; versionCode (System.getenv('GITHUB_RUN_NUMBER') ? 1000 + System.getenv('GITHUB_RUN_NUMBER').toInteger() : 3); versionName '1.2.0' }
 }
