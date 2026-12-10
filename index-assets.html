@@ -160,6 +160,13 @@ nav.top ul .mo{display:none}
 #files #tf{align-items:center;flex-wrap:wrap}#files #tin{min-width:8rem;padding:.6rem;border-bottom:1px solid #3b4539}
 @media(max-width:600px){.archive-head span:last-child{margin-left:0}#files .archive-file summary{grid-template-columns:1fr}.archive-time{grid-column:1;grid-row:3}.mail-meta dl{grid-template-columns:4.4rem minmax(0,1fr)}}
 
+/* Footer visit counter */
+.site-views{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;border-top:1px solid var(--stl);padding-top:1.2rem;margin-top:1.5rem}
+.site-views a{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;color:var(--amb)}
+.site-views img{height:24px;width:auto;max-width:100%;display:block}
+.site-views img[hidden],.site-views [hidden]{display:none!important}
+.site-views small{color:#a9a79f;font-size:.78rem}
+.site-views .views-fallback{font:700 .88rem "Barlow Condensed",system-ui,sans-serif;letter-spacing:.05em;color:var(--wht)}
 /* hero */
 #home{height:100vh;min-height:620px;display:flex;align-items:flex-end;overflow:hidden;padding:0 0 9vh}
 .bg{position:absolute;inset:-3%;background:center/cover;will-change:transform}
@@ -474,6 +481,13 @@ footer .links{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:1.2rem 0}foote
  <p>An original open-world survival game in development by UGN Studios, part of Universal Gaming Network.</p>
  <div class="links"><a href="https://www.universalgaming.us" target="_blank" rel="noopener">UGN Studios</a><a href="https://www.universalgaming.us" target="_blank" rel="noopener">Official Website</a><a href="https://universal-gaming.github.io/UGN-Project-Extintion-Map/" target="_blank" rel="noopener">Interactive World Project</a><a href="#vision">Game Vision</a><a href="#technology">Technology</a><a href="#journal">Development Updates</a><a href="#faq">FAQ</a><a href="https://discord.gg/ApxvUYhuGh" target="_blank" rel="noopener">Discord Community</a><a href="#media">Media Gallery</a><button class="replay" id="replay">Replay intro</button></div>
  <p><small>Project: Extinction is currently in development. Concept artwork, planned gameplay mechanics, world scope and technical features are subject to change. Interactive geographic previews and concept environments do not represent final Unreal Engine gameplay.</small></p>
+ <div class="site-views" id="site-views">
+  <a href="https://hits.sh/universal-gaming.github.io/Project-Extinction-/" target="_blank" rel="noopener noreferrer" aria-label="Site Views: open aggregate visit statistics">
+   <span class="views-fallback" id="views-fallback">Site Views: unavailable offline</span>
+   <img id="views-badge" alt="Site Views" height="24" hidden referrerpolicy="no-referrer">
+  </a>
+  <small>Page views since the counter was installed · <a href="https://hits.sh/privacy/" target="_blank" rel="noopener noreferrer">Counter privacy</a></small>
+ </div>
 </div></footer>
 
 <script>
@@ -608,6 +622,15 @@ const close=()=>lb.classList.remove('open');lb.querySelector('.x').onclick=close
 lb.onclick=e=>{if(e.target==lb)close()};lbi.onclick=e=>{const r=lbi.getBoundingClientRect();lbi.style.transformOrigin=`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`;lbi.classList.toggle('z')};
 addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key=='Escape')close();if(e.key=='ArrowLeft')show(idx-1);if(e.key=='ArrowRight')show(idx+1)});
 let sx=0;lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50&&!lbi.classList.contains('z'))show(idx+(d<0?1:-1))});
+/* Shared site view counter — production only, no test or local-preview hits. */
+(function(){
+ const badge=$('views-badge'),fallback=$('views-fallback');
+ if(location.protocol!=='https:'||location.hostname!=='universal-gaming.github.io'||!location.pathname.startsWith('/Project-Extinction-/'))return;
+ fallback.textContent='Site Views: loading…';
+ badge.onload=()=>{badge.hidden=false;fallback.hidden=true};
+ badge.onerror=()=>{badge.hidden=true;fallback.hidden=false;fallback.textContent='Site Views: temporarily unavailable'};
+ badge.src='https://hits.sh/universal-gaming.github.io/Project-Extinction-.svg?view=total&style=flat-square&label=Site%20Views%3A&color=E89B35&labelColor=15171A';
+})();
 </script>
 </body>
 </html>
