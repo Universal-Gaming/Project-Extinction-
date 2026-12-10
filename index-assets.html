@@ -50,18 +50,24 @@ nav.top .btn{white-space:nowrap;padding:.55rem .9rem;font-size:.8rem}
 nav.top ul .mo{display:none}
 @media(max-width:1480px){nav.top .nb{display:none}}@media(min-width:900px) and (max-width:1480px){nav.top .nb{display:inline-block}}
 @media(max-width:600px){nav.top{gap:.7rem}.ugn{font-size:.8rem;letter-spacing:.2em}.mark{font-size:.8rem;padding-left:.7rem}}
-/* intro */
-#intro{position:fixed;inset:0;z-index:100;background:#000;overflow:hidden}
-#intro .shot{position:absolute;inset:0;background:center/cover;opacity:0;transform:scale(1.08);transition:opacity 1.2s,transform 8s linear}
-#intro .shot.on{opacity:1;transform:scale(1)}
-#intro .bc{position:absolute;left:0;right:0;top:40%;text-align:center;color:var(--amb);font:700 clamp(1rem,3vw,1.6rem) "Barlow Condensed";letter-spacing:.2em;background:rgba(8,9,11,.75);padding:1rem;opacity:0}
-#intro .bc.on{animation:glitch .18s steps(2) infinite;opacity:1}
-@keyframes glitch{50%{transform:translateX(6px);opacity:.6}}
-#intro .flash{position:absolute;inset:0;background:#fff;opacity:0;transition:opacity .25s}#intro .flash.on{opacity:1}
-#intro .t{position:absolute;inset:0;display:grid;place-content:center;text-align:center;opacity:0;transition:opacity 1s;background:radial-gradient(transparent,rgba(8,9,11,.85))}
-#intro .t.on{opacity:1}
-#intro .t p{font-family:"Black Ops One";font-size:clamp(1.6rem,5vw,3.6rem)}
+/* intro: composited, image-ready cinematic */
+#intro{position:fixed;inset:0;z-index:100;background:#08090b;overflow:hidden;opacity:1;transition:opacity .9s ease;isolation:isolate;touch-action:none}
+#intro[hidden]{display:none!important}
+#intro.leaving{opacity:0;pointer-events:none}
+#intro .shot{position:absolute;inset:0;background:center/cover;opacity:0;transform:scale(1.035);transition:opacity 1.25s ease,transform 12s linear;will-change:opacity,transform}
+#intro .shot.on{opacity:1;transform:scale(1.10)}
+#intro .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,9,11,.8),transparent 36%,transparent 70%,rgba(8,9,11,.5))}
+#intro .bc{position:absolute;left:clamp(1rem,5vw,4rem);right:clamp(1rem,5vw,4rem);bottom:19%;padding:1rem 1.25rem;text-align:left;color:var(--amb);font:700 clamp(.9rem,2vw,1.25rem) "Barlow Condensed",sans-serif;letter-spacing:.16em;background:rgba(8,9,11,.86);border-left:3px solid var(--red);opacity:0;transform:translateY(12px);transition:opacity .65s ease,transform .65s ease}
+#intro .bc.on{opacity:1;transform:none}
+#intro .t{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:1.5rem;opacity:0;transform:translateY(9px);transition:opacity .9s ease,transform .9s ease;background:radial-gradient(ellipse,rgba(8,9,11,.55),rgba(8,9,11,.75));pointer-events:none}
+#intro .t.on{opacity:1;transform:none}
+#intro .t p{font-family:"Black Ops One",Impact,sans-serif;font-size:clamp(1.6rem,5vw,3.6rem);text-shadow:0 3px 35px #000}
 #intro .ctrl{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 1.5rem);right:1.5rem;z-index:3}
+#intro .cin-label{position:absolute;left:1.5rem;bottom:calc(env(safe-area-inset-bottom,0px) + 2rem);font:700 .75rem "Barlow Condensed",sans-serif;letter-spacing:.18em;color:#d2d1cc;max-width:48%}
+#intro .cin-track{position:absolute;bottom:0;left:0;right:0;height:3px;background:#303034}
+#intro .cin-progress{height:100%;width:100%;background:var(--amb);transform-origin:left;transform:scaleX(0)}
+#intro.running .cin-progress{transform:scaleX(1);transition:transform 12.5s linear}
+#home .bg{transition:transform .35s ease-out}
 /* hero */
 #home{height:100vh;min-height:620px;display:flex;align-items:flex-end;overflow:hidden;padding:0 0 9vh}
 .bg{position:absolute;inset:-3%;background:center/cover;will-change:transform}
@@ -143,15 +149,17 @@ footer .links{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:1.2rem 0}foote
 </head>
 <body>
 
-<div id="intro" role="dialog" aria-label="Opening cinematic" hidden>
+<div id="intro" role="dialog" aria-modal="true" aria-label="Opening cinematic" hidden>
  <div class="shot" id="s1" style="background-image:url(assets/img/34th-before.jpg)"></div>
  <div class="shot" id="s2" style="background-image:url(assets/img/34th-after.jpg)"></div>
  <div class="bc" id="bc">⚠ EMERGENCY ALERT // SEEK SHELTER IMMEDIATELY // THIS IS NOT A TEST</div>
- <div class="flash" id="fl"></div>
- <div class="t" id="t1"><a class="ugn" href="https://www.universalgaming.us" target="_blank" rel="noopener" style="font-size:1.4rem">UGN STUDIOS</a><p class="cond" style="font:700 1rem 'Barlow Condensed';letter-spacing:.4em;margin-top:.6rem">PRESENTS</p></div>
+ <div class="shot" id="s3" style="background-image:url(assets/img/hero-rooftop.jpg)"></div>
+ <div class="t" id="t1"><span class="ugn" style="font-size:1.4rem">UGN STUDIOS</span><p class="cond" style="font:700 1rem 'Barlow Condensed';letter-spacing:.4em;margin-top:.6rem">PRESENTS</p></div>
  <div class="t" id="t2"><p>THE WORLD DIDN’T END.</p><p style="color:var(--red)">HUMANITY DID.</p></div>
  <div class="t" id="t3"><p style="font-size:clamp(2.4rem,9vw,7rem)">PROJECT: EXTINCTION</p></div>
- <button class="btn ctrl" id="skip">SKIP INTRO</button>
+ <span class="cin-label" id="cin-label">UGN STUDIOS // CONCEPT TEASER</span>
+ <div class="cin-track" aria-hidden="true"><div class="cin-progress"></div></div>
+ <button class="btn ctrl" id="skip">SKIP INTRO · ESC</button>
 </div>
 
 <nav class="top" id="nav" aria-label="Main">
@@ -300,23 +308,46 @@ footer .links{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:1.2rem 0}foote
 <script>
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,$=id=>document.getElementById(id);
 /* intro */
-let timers=[];const intro=$('intro');
-function endIntro(){timers.forEach(clearTimeout);intro.hidden=true;try{localStorage.setItem('pe_intro','1')}catch(e){}}
-function playIntro(){timers.forEach(clearTimeout);intro.hidden=false;intro.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));
- [[100,'s1',1],[2600,'bc',1],[4300,'fl',1],[4300,'s1',0],[4300,'bc',0],[4500,'s2',1],[4700,'fl',0],[6200,'t1',1],[8200,'t1',0],[8600,'t2',1],[11000,'t2',0],[11400,'t3',1]]
- .forEach(([ms,id,on])=>timers.push(setTimeout(()=>$(id).classList.toggle('on',!!on),ms)));timers.push(setTimeout(endIntro,14000));$('skip').focus()}
-$('skip').onclick=endIntro;$('replay').onclick=()=>{scrollTo(0,0);playIntro()};
+let timers=[],generation=0,active=false,oldFocus=null,oldOverflow='',endTimer=0;
+const intro=$('intro'),skip=$('skip'),label=$('cin-label');
+const sceneIds=['s1','s2','s3'];
+const backgroundNodes=()=>Array.from(document.body.children).filter(e=>e!==intro&&['NAV','HEADER','SECTION','FOOTER','DIV'].includes(e.tagName));
+function resetTimers(){timers.forEach(clearTimeout);timers=[];clearTimeout(endTimer)}
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+function finishIntro(){intro.hidden=true;intro.classList.remove('leaving','running');backgroundNodes().forEach(e=>e.inert=false);document.body.style.overflow=oldOverflow;active=false;document.dispatchEvent(new Event('cinematicchange'));if(oldFocus&&oldFocus.isConnected&&oldFocus!==document.body)oldFocus.focus({preventScroll:true});else document.querySelector('#home .btn')?.focus({preventScroll:true})}
+function endIntro(){if(!active||intro.classList.contains('leaving'))return;generation++;resetTimers();try{localStorage.setItem('pe_intro','1')}catch(e){}intro.classList.add('leaving');if(RM)finishIntro();else endTimer=setTimeout(finishIntro,930)}
+function readyImage(id){const css=getComputedStyle($(id)).backgroundImage;const url=css.slice(4,-1).replace(/^["']|["']$/g,'');if(!url||css==='none')return Promise.reject(Error('No artwork'));const img=new Image();img.src=url;return typeof img.decode==='function'?img.decode():new Promise((ok,fail)=>{if(img.complete){img.naturalWidth?ok():fail();return}img.onload=ok;img.onerror=fail})}
+async function playIntro(){if(active)return;if(RM){$('home').scrollIntoView({behavior:'instant'});return}const token=++generation;resetTimers();oldFocus=document.activeElement;oldOverflow=document.body.style.overflow;active=true;intro.classList.remove('leaving','running');intro.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));intro.hidden=false;document.body.style.overflow='hidden';backgroundNodes().forEach(e=>e.inert=true);skip.focus({preventScroll:true});document.dispatchEvent(new Event('cinematicchange'));label.textContent='UGN STUDIOS // CONCEPT TEASER';$('t1').classList.add('on');
+ const ready=await Promise.race([Promise.all(sceneIds.map(readyImage)).then(()=>true,()=>false),new Promise(resolve=>later(()=>resolve(false),3500))]);if(token!==generation||!active)return;if(!ready){endIntro();return}resetTimers();
+ const show=id=>$(id).classList.add('on'),hide=id=>$(id).classList.remove('on');
+ intro.classList.add('running');
+ later(()=>{hide('t1');show('s1');label.textContent='NEW YORK CITY // BEFORE THE FALL'},900);
+ later(()=>{show('bc');label.textContent='EMERGENCY TRANSMISSION'},3400);
+ later(()=>{show('s2');hide('bc');label.textContent='NEW YORK CITY // AFTER THE FALL'},5300);
+ later(()=>hide('s1'),6700);
+ later(()=>show('t2'),7200);
+ later(()=>{hide('t2');show('s3');label.textContent='PROJECT: EXTINCTION // CONCEPT TEASER'},9200);
+ later(()=>{hide('s2');show('t3')},10100);
+ later(endIntro,12500)
+}
+skip.onclick=endIntro;
+$('replay').onclick=()=>{scrollTo({top:0,behavior:'instant'});playIntro()};
+addEventListener('keydown',e=>{if(active&&e.key==='Escape'){e.preventDefault();endIntro()}else if(active&&e.key==='Tab'){e.preventDefault();skip.focus()}});
 let seen=0;try{seen=localStorage.getItem('pe_intro')}catch(e){}if(!seen&&!RM)playIntro();
 /* nav */
 const nav=$('nav'),mb=$('mb'),menu=$('menu');addEventListener('scroll',()=>nav.classList.toggle('dark',scrollY>40),{passive:true});
 mb.onclick=()=>{const o=menu.classList.toggle('open');mb.setAttribute('aria-expanded',o)};menu.onclick=()=>{menu.classList.remove('open');mb.setAttribute('aria-expanded',false)};
 /* hero parallax */
 const hbg=$('hbg');if(!RM&&matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{if(scrollY>innerHeight)return;const x=(e.clientX/innerWidth-.5)*-24,y=(e.clientY/innerHeight-.5)*-14;hbg.style.transform=`translate(${x}px,${y}px) scale(1.02)`});
-/* rain: thin streaks, paused offscreen */
-if(!RM){const c=$('rain'),x=c.getContext('2d');let P=[],vis=true;
- const rs=()=>{c.width=c.offsetWidth;c.height=c.offsetHeight;P=Array.from({length:Math.min(220,c.width/6)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,v:14+Math.random()*8,l:10+Math.random()*14}))};rs();addEventListener('resize',rs);
- new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);
- (function d(){if(vis){x.clearRect(0,0,c.width,c.height);x.strokeStyle='rgba(220,220,215,.16)';x.lineWidth=1;x.beginPath();for(const p of P){x.moveTo(p.x,p.y);x.lineTo(p.x-2,p.y+p.l);p.y+=p.v;p.x-=.6;if(p.y>c.height){p.y=-20;p.x=Math.random()*c.width}}x.stroke()}requestAnimationFrame(d)})()}
+/* rain: elapsed-time motion; no frames during cinematic, hidden tab or offscreen */
+if(!RM){const c=$('rain'),x=c.getContext('2d');if(x){let P=[],vis=false,raf=0,last=0;
+ const rs=()=>{c.width=c.offsetWidth;c.height=c.offsetHeight;P=Array.from({length:Math.min(180,Math.floor(c.width/9))},()=>({x:Math.random()*c.width,y:Math.random()*c.height,v:650+Math.random()*450,l:10+Math.random()*14}))};rs();addEventListener('resize',rs,{passive:true});
+ const allowed=()=>vis&&!active&&!document.hidden;
+ function frame(now){raf=0;if(!allowed()){last=0;return}const dt=last?Math.min((now-last)/1000,.05):0;last=now;x.clearRect(0,0,c.width,c.height);x.strokeStyle='rgba(220,220,215,.16)';x.lineWidth=1;x.beginPath();for(const p of P){x.moveTo(p.x,p.y);x.lineTo(p.x-2,p.y+p.l);p.y+=p.v*dt;p.x-=30*dt;if(p.y>c.height){p.y=-20;p.x=Math.random()*c.width}}x.stroke();raf=requestAnimationFrame(frame)}
+ function sync(){if(allowed()){if(!raf)raf=requestAnimationFrame(frame)}else{if(raf)cancelAnimationFrame(raf);raf=0;last=0}}
+ new IntersectionObserver(e=>{vis=e[0].isIntersecting;sync()}).observe(c);
+ document.addEventListener('visibilitychange',sync);document.addEventListener('cinematicchange',sync)
+}}
 /* scene reveals */
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.25});document.querySelectorAll('.scene').forEach(s=>io.observe(s));
 /* compare slider */

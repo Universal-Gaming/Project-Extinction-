@@ -1,8 +1,10 @@
-name: Publish standalone teaser
+name: Publish cinematic teaser
 on:
   workflow_dispatch:
   push:
     paths:
+      - 'index-assets.html'
+      - 'assets/img/**'
       - '.github/workflows/publish-standalone.yml'
 permissions:
   contents: write
@@ -16,31 +18,39 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Update standalone and preserve asset-based edition
+      - name: Build and validate both editions
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          old = 'https://discord.universalgaming.us/'
-          new = 'https://discord.gg/ApxvUYhuGh'
-          root = Path('index.html')
-          standalone = Path('project-extinction-single-file.html')
-          original = root.read_text()
-          content = standalone.read_text().replace(old, new)
-          assert len(content) > 4_400_000 and content.rstrip().endswith('</html>')
-          assert content.count(new) == 5 and old not in content
-          assert content.count('data:image/jpeg;base64,') >= 16
-          if len(original) < 100_000:
-              Path('index-assets.html').write_text(original.replace(old, new))
-          standalone.write_text(content)
-          root.write_text(content)
+          import base64, json, re
+          source = Path('index-assets.html').read_text()
+          assert 'function readyImage' in source and 'cinematicchange' in source
+          assert source.count('https://discord.gg/ApxvUYhuGh') == 5
+          images = {p.name: 'data:image/jpeg;base64,' + base64.b64encode(p.read_bytes()).decode('ascii') for p in Path('assets/img').glob('*.jpg')}
+          assert len(images) >= 16
+          standalone = source.replace('const G=[', 'const EMBEDDED_IMAGES=' + json.dumps(images, separators=(',', ':')) + ';\nconst G=[')
+          standalone = standalone.replace('assets/img/${g[0]}-sm.jpg', '${EMBEDDED_IMAGES[g[0]+"-sm.jpg"]}')
+          standalone = standalone.replace('`assets/img/${g[0]}.jpg`', 'EMBEDDED_IMAGES[g[0]+".jpg"]')
+          standalone = re.sub(r'assets/img/([a-z0-9-]+\.jpg)', lambda m: images[m[1]], standalone)
+          assert 'assets/img/' not in standalone
+          assert standalone.count('data:image/jpeg;base64,') >= 16
+          assert standalone.rstrip().endswith('</html>')
+          Path('index.html').write_text(source)
+          Path('project-extinction-single-file.html').write_text(standalone)
+          for name in ('index.html','project-extinction-single-file.html'):
+              scripts = re.findall(r'<script>(.*?)</script>', Path(name).read_text(), re.S)
+              assert len(scripts) == 1
+              Path('/tmp/'+name+'.js').write_text(scripts[0])
           PY
+          node --check /tmp/index.html.js
+          node --check /tmp/project-extinction-single-file.html.js
       - name: Commit verified release files
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add index.html index-assets.html project-extinction-single-file.html
+          git add index.html project-extinction-single-file.html
           if ! git diff --cached --quiet; then
-            git commit -m 'Publish standalone teaser and unify Discord links'
+            git commit -m 'Build optimized homepage and standalone cinematic'
             git push origin HEAD:main
           fi
       - name: Prepare Pages artifact
