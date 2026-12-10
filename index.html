@@ -388,7 +388,7 @@ $('tf').onsubmit=e=>{e.preventDefault();const v=tin.value.trim().toLowerCase();t
  let r=CMD[v];if(v.startsWith('scan')){const b=Object.keys(LV).find(k=>v.includes(k));r=b?`Scanning ${b.toUpperCase()}...\nInfected density: ${LV[b]}`:'Usage: scan manhattan | brooklyn | queens | bronx | staten'}
  const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');out.innerHTML+=`\n<b>&gt; ${esc(v)}</b>\n${esc(r||'Unknown command. Type help.')}`;out.scrollTop=1e6};
 /* cinematic archive: enabled by the build only when all uploaded files exist */
-const EXTRA_MEDIA = false;
+const EXTRA_MEDIA = true;
 if(EXTRA_MEDIA){
  const library=[
  ['outbreak','01 / THE OUTBREAK','New York before the catastrophe, the first moments of chaos and the aftermath.','TEASER · 8 SEC',false],
