@@ -5,6 +5,8 @@ on:
     branches: [development/v1.2.0-immersive]
     paths:
       - 'apps/**'
+      - 'scripts/extract-icons.py'
+      - 'Project-Extinction-Icons.zip'
       - '.github/workflows/native-apps.yml'
 permissions:
   contents: read
@@ -16,6 +18,11 @@ jobs:
         working-directory: apps/windows
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/extract-icons.py
+        working-directory: .
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -33,6 +40,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/extract-icons.py
+        working-directory: .
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
