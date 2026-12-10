@@ -5,6 +5,7 @@ on:
     paths:
       - 'index-assets.html'
       - 'assets/img/**'
+      - 'assets/media/**'
       - '.github/workflows/publish-standalone.yml'
 permissions:
   contents: write
@@ -35,7 +36,11 @@ jobs:
           assert 'assets/img/' not in standalone
           assert standalone.count('data:image/jpeg;base64,') >= 16
           assert standalone.rstrip().endswith('</html>')
-          Path('index.html').write_text(source)
+          media_dir = Path('assets/media')
+          expected = [f'{n}.{ext}' for n in ('outbreak','collapse','survival','ugn-night','quarantine-night') for ext in ('mp4','jpg')] + ['ugn-night.gif','quarantine-night.gif']
+          ready = all((media_dir / n).is_file() and (media_dir / n).stat().st_size > 0 for n in expected)
+          print('Cinematic archive:', 'enabled' if ready else 'waiting for complete media package')
+          Path('index.html').write_text(source.replace('const EXTRA_MEDIA = false;', 'const EXTRA_MEDIA = true;') if ready else source)
           Path('project-extinction-single-file.html').write_text(standalone)
           for name in ('index.html','project-extinction-single-file.html'):
               scripts = re.findall(r'<script>(.*?)</script>', Path(name).read_text(), re.S)
