@@ -81,6 +81,6 @@ jobs:
           test -s Project-Extinction-Android.apk
           sha256sum *.exe *.apk > SHA256SUMS.txt
       - run: |
-          gh release create "v1.2.0-preview-${GITHUB_RUN_ID}" release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Project Extinction v1.2.0 preview" --notes "Experimental immersive apps; stable native-apps release remains unchanged."
+          gh release create "v1.2.0" release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest --title "Project: Extinction v1.2.0" --notes "Official v1.2.0 release with approved application icons. Previous v1.1.0 installers remain available."
         env:
           GH_TOKEN: ${{ github.token }}
