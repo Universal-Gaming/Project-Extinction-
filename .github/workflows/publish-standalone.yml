@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - 'index-assets.html'
+      - 'Project-Extinction-Icons.zip'
+      - 'scripts/extract-website-icons.py'
       - 'assets/img/**'
       - 'assets/media/**'
       - '.github/workflows/publish-standalone.yml'
@@ -25,6 +27,8 @@ jobs:
           python-version: '3.12'
       - name: Install artwork optimization dependency
         run: python3 -m pip install Pillow==11.3.0
+      - name: Extract approved website icons
+        run: python3 scripts/extract-website-icons.py
       - name: Build and validate both editions
         run: |
           python3 - <<'PY'
@@ -38,7 +42,8 @@ jobs:
           assert source.count('https://discord.gg/ApxvUYhuGh') == 5
           images = {p.name: 'data:image/jpeg;base64,' + base64.b64encode(p.read_bytes()).decode('ascii') for p in Path('assets/img').glob('*.jpg')}
           assert len(images) >= 16
-          standalone = source.replace('const G=[', 'const EMBEDDED_IMAGES=' + json.dumps(images, separators=(',', ':')) + ';\nconst G=[')
+          standalone_source = re.sub(r'assets/icons/(icon(?:-32|-192)?\\.(?:ico|png))', lambda m: 'data:image/' + ('x-icon' if m[1].endswith('.ico') else 'png') + ';base64,' + base64.b64encode(Path(m[0]).read_bytes()).decode('ascii'), source)
+          standalone = standalone_source.replace('const G=[', 'const EMBEDDED_IMAGES=' + json.dumps(images, separators=(',', ':')) + ';\nconst G=[')
           standalone = standalone.replace('assets/img/${g[0]}-sm.jpg', '${EMBEDDED_IMAGES[g[0]+"-sm.jpg"]}')
           standalone = standalone.replace('`assets/img/${g[0]}.jpg`', 'EMBEDDED_IMAGES[g[0]+".jpg"]')
           standalone = re.sub(r'assets/img/([a-z0-9-]+\.jpg)', lambda m: images[m[1]], standalone)
@@ -102,7 +107,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add index.html project-extinction-single-file.html
+          git add index.html project-extinction-single-file.html assets/icons
           if ! git diff --cached --quiet; then
             git commit -m 'Build optimized homepage and standalone cinematic'
             git push origin HEAD:main
