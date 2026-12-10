@@ -1,0 +1,28 @@
+{
+  "name": "project-extinction",
+  "version": "1.0.0",
+  "description": "Official Project: Extinction website app",
+  "main": "main.cjs",
+  "scripts": {
+    "build": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "39.2.7",
+    "electron-builder": "26.0.12"
+  },
+  "build": {
+    "appId": "us.universalgaming.extinction",
+    "productName": "Project Extinction",
+    "artifactName": "Project-Extinction-Windows.exe",
+    "files": [
+      "main.cjs"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
