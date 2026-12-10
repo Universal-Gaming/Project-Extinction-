@@ -19,6 +19,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Install artwork optimization dependency
         run: python3 -m pip install Pillow==11.3.0
       - name: Build and validate both editions
@@ -39,67 +42,8 @@ jobs:
           standalone = standalone.replace('`assets/img/${g[0]}.jpg`', 'EMBEDDED_IMAGES[g[0]+".jpg"]')
           standalone = re.sub(r'assets/img/([a-z0-9-]+\.jpg)', lambda m: images[m[1]], standalone)
           # Generate lightweight gallery thumbnails without modifying original PNGs.
-          match = re.search(r'^const NEW_ART=(.*);
-          assert standalone.count('data:image/jpeg;base64,') >= 16
-          assert standalone.rstrip().endswith('</html>')
-          media_dir = Path('assets/media')
-          expected = [f'{n}.{ext}' for n in ('outbreak','collapse','survival','ugn-night','quarantine-night') for ext in ('mp4','jpg')] + ['ugn-night.gif','quarantine-night.gif']
-          ready = all((media_dir / n).is_file() and (media_dir / n).stat().st_size > 0 for n in expected)
-          print('Cinematic archive:', 'enabled' if ready else 'waiting for complete media package')
-          Path('index.html').write_text(source.replace('const EXTRA_MEDIA = false;', 'const EXTRA_MEDIA = true;') if ready else source)
-          Path('project-extinction-single-file.html').write_text(standalone)
-          for name in ('index.html','project-extinction-single-file.html'):
-              scripts = re.findall(r'<script>(.*?)</script>', Path(name).read_text(), re.S)
-              assert len(scripts) == 1
-              Path('/tmp/'+name+'.js').write_text(scripts[0])
-          PY
-          node --check /tmp/index.html.js
-          node --check /tmp/project-extinction-single-file.html.js
-      - name: Verify all cinematic titles in Chromium
-        run: |
-          npm install --no-save --no-package-lock playwright@1.51.1
-          npx playwright install --with-deps chromium
-          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/extinction-http.log 2>&1 &
-          node tests/intro-browser.cjs
-          node tests/gallery-browser.cjs
-      - name: Preserve cinematic browser screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: intro-browser-screenshots
-          path: intro-screenshots/
-          if-no-files-found: ignore
-      - name: Commit verified release files
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add index.html project-extinction-single-file.html
-          if ! git diff --cached --quiet; then
-            git commit -m 'Build optimized homepage and standalone cinematic'
-            git push origin HEAD:main
-          fi
-      - name: Prepare Pages artifact
-        run: |
-          mkdir -p _site
-          cp index.html project-extinction-single-file.html index-assets.html _site/
-          cp -r assets _site/
-          touch _site/.nojekyll
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-  deploy:
-    needs: prepare
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v4
-, source, re.M)
-          assert match, 'Missing artwork manifest'
-          entries = json.loads(match.group(1))
+          manifest_line = next(line for line in source.splitlines() if line.startswith('const NEW_ART='))
+          entries = json.loads(manifest_line.removeprefix('const NEW_ART=').removesuffix(';'))
           assert len(entries) == 43 and len({e[0] for e in entries}) == len(entries)
           embedded = []
           def data_webp(im, width, quality):
@@ -120,64 +64,8 @@ jobs:
                   preview.save(thumb, 'WEBP', quality=78, method=4)
                   assert thumb.stat().st_size > 0
                   embedded.append(entry[:4] + [data_webp(image, 1600, 85), 'data:image/webp;base64,' + base64.b64encode(thumb.read_bytes()).decode('ascii')])
-          standalone = re.sub(r'^const NEW_ART=.*;
-          assert standalone.count('data:image/jpeg;base64,') >= 16
-          assert standalone.rstrip().endswith('</html>')
-          media_dir = Path('assets/media')
-          expected = [f'{n}.{ext}' for n in ('outbreak','collapse','survival','ugn-night','quarantine-night') for ext in ('mp4','jpg')] + ['ugn-night.gif','quarantine-night.gif']
-          ready = all((media_dir / n).is_file() and (media_dir / n).stat().st_size > 0 for n in expected)
-          print('Cinematic archive:', 'enabled' if ready else 'waiting for complete media package')
-          Path('index.html').write_text(source.replace('const EXTRA_MEDIA = false;', 'const EXTRA_MEDIA = true;') if ready else source)
-          Path('project-extinction-single-file.html').write_text(standalone)
-          for name in ('index.html','project-extinction-single-file.html'):
-              scripts = re.findall(r'<script>(.*?)</script>', Path(name).read_text(), re.S)
-              assert len(scripts) == 1
-              Path('/tmp/'+name+'.js').write_text(scripts[0])
-          PY
-          node --check /tmp/index.html.js
-          node --check /tmp/project-extinction-single-file.html.js
-      - name: Verify all cinematic titles in Chromium
-        run: |
-          npm install --no-save --no-package-lock playwright@1.51.1
-          npx playwright install --with-deps chromium
-          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/extinction-http.log 2>&1 &
-          node tests/intro-browser.cjs
-      - name: Preserve cinematic browser screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: intro-browser-screenshots
-          path: intro-screenshots/
-          if-no-files-found: ignore
-      - name: Commit verified release files
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add index.html project-extinction-single-file.html
-          if ! git diff --cached --quiet; then
-            git commit -m 'Build optimized homepage and standalone cinematic'
-            git push origin HEAD:main
-          fi
-      - name: Prepare Pages artifact
-        run: |
-          mkdir -p _site
-          cp index.html project-extinction-single-file.html index-assets.html _site/
-          cp -r assets _site/
-          touch _site/.nojekyll
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-  deploy:
-    needs: prepare
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v4
-, lambda _: 'const NEW_ART=' + json.dumps(embedded, ensure_ascii=True, separators=(',', ':')) + ';', standalone, count=1, flags=re.M)
+          assert manifest_line in standalone
+          standalone = standalone.replace(manifest_line, 'const NEW_ART=' + json.dumps(embedded, ensure_ascii=True, separators=(',', ':')) + ';', 1)
           print('Prepared', len(entries), 'unique new concept artworks and thumbnails')
           assert 'assets/img/' not in standalone
           assert standalone.count('data:image/jpeg;base64,') >= 16
@@ -201,6 +89,7 @@ jobs:
           npx playwright install --with-deps chromium
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/extinction-http.log 2>&1 &
           node tests/intro-browser.cjs
+          node tests/gallery-browser.cjs
       - name: Preserve cinematic browser screenshots
         if: always()
         uses: actions/upload-artifact@v4
