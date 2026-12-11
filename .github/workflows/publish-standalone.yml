@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'index-assets.html'
+      - 'google4bd56644f8007870.html'
       - 'sitemap.xml'
       - 'tests/seo.py'
       - 'Project-Extinction-Icons.zip'
@@ -119,7 +120,7 @@ jobs:
       - name: Prepare Pages artifact
         run: |
           mkdir -p _site
-          cp index.html project-extinction-single-file.html index-assets.html sitemap.xml _site/
+          cp index.html project-extinction-single-file.html index-assets.html sitemap.xml google4bd56644f8007870.html _site/
           cp -r assets _site/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
