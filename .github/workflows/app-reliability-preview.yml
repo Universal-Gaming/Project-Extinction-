@@ -1,0 +1,98 @@
+name: Companion app reliability preview
+on:
+  workflow_dispatch:
+  push:
+    branches: [development/v1.2.1-app-reliability]
+    paths: ['apps/**', 'scripts/extract-icons.py', 'Project-Extinction-Icons.zip', '.github/workflows/app-reliability-preview.yml']
+permissions:
+  contents: read
+concurrency:
+  group: app-reliability-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: apps/windows
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/extract-icons.py
+        working-directory: .
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/windows/package-lock.json
+      - run: npm ci
+      - run: node --check main.cjs
+      - run: npm test
+      - name: Verify recovery in real Electron
+        run: npm run test:electron
+      - run: npm run build
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extinction-windows-preview-${{ github.run_id }}
+          path: apps/windows/dist/Project-Extinction-Windows-Preview.exe
+          if-no-files-found: error
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/extract-icons.py
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Install required Android SDK packages
+        run: |
+          PREVIEW_ANDROID_SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          "$PREVIEW_ANDROID_SDK/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$PREVIEW_ANDROID_SDK" 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Test navigation recovery and compile separate preview app
+        run: gradle -p apps/android :app:testDebugUnitTest :app:assembleDebug
+      - name: Name preview package
+        run: cp apps/android/app/build/outputs/apk/debug/app-debug.apk Project-Extinction-Android-Preview.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extinction-android-preview-${{ github.run_id }}
+          path: Project-Extinction-Android-Preview.apk
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: extinction-android-tests-${{ github.run_id }}
+          path: apps/android/app/build/reports/tests/testDebugUnitTest/
+          if-no-files-found: ignore
+  checksums:
+    needs: [windows, android]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: extinction-*-preview-${{ github.run_id }}
+          merge-multiple: true
+          path: preview
+      - name: Verify both packages and record checksums
+        working-directory: preview
+        run: |
+          test -s Project-Extinction-Windows-Preview.exe
+          test -s Project-Extinction-Android-Preview.apk
+          sha256sum *.exe *.apk > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extinction-companion-previews-${{ github.run_id }}
+          path: preview/
+          if-no-files-found: error

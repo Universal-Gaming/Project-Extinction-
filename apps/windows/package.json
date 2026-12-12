@@ -1,21 +1,25 @@
 {
-  "name": "project-extinction",
-  "version": "1.2.0",
+  "name": "project-extinction-preview",
+  "version": "1.2.1-preview.1",
   "description": "Official Project: Extinction website app",
   "main": "main.cjs",
   "scripts": {
-    "build": "electron-builder --win nsis --x64"
+    "build": "electron-builder --win nsis --x64",
+    "test": "node --test test/recovery.test.cjs",
+    "test:electron": "electron test/electron-recovery-smoke.cjs"
   },
   "devDependencies": {
     "electron": "39.2.7",
     "electron-builder": "26.0.12"
   },
   "build": {
-    "appId": "us.universalgaming.extinction",
-    "productName": "Project Extinction",
-    "artifactName": "Project-Extinction-Windows.exe",
+    "appId": "us.universalgaming.extinction.preview",
+    "productName": "Project Extinction Preview",
+    "artifactName": "Project-Extinction-Windows-Preview.exe",
     "files": [
       "main.cjs",
+      "navigation.cjs",
+      "recovery.cjs",
       "icon.png"
     ],
     "win": {
