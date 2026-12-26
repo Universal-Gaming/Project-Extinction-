@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'index-assets.html'
+      - 'analytics.js'
       - 'google4bd56644f8007870.html'
       - 'sitemap.xml'
       - 'tests/seo.py'
@@ -83,7 +84,10 @@ jobs:
           expected = [f'{n}.{ext}' for n in ('outbreak','collapse','survival','ugn-night','quarantine-night') for ext in ('mp4','jpg')] + ['ugn-night.gif','quarantine-night.gif']
           ready = all((media_dir / n).is_file() and (media_dir / n).stat().st_size > 0 for n in expected)
           print('Cinematic archive:', 'enabled' if ready else 'waiting for complete media package')
-          Path('index.html').write_text(source.replace('const EXTRA_MEDIA = false;', 'const EXTRA_MEDIA = true;') if ready else source)
+          homepage = source.replace('const EXTRA_MEDIA = false;', 'const EXTRA_MEDIA = true;') if ready else source
+          # The optional website analytics tag is only for the published homepage; keep the single-file offline edition self-contained.
+          assert Path('analytics.js').is_file() and homepage.count('</body>') == 1
+          Path('index.html').write_text(homepage.replace('</body>', '<script defer src="./analytics.js"></script></body>'))
           Path('project-extinction-single-file.html').write_text(standalone)
           for name in ('index.html','project-extinction-single-file.html'):
               scripts = re.findall(r'<script>(.*?)</script>', Path(name).read_text(), re.S)
@@ -120,7 +124,7 @@ jobs:
       - name: Prepare Pages artifact
         run: |
           mkdir -p _site
-          cp index.html project-extinction-single-file.html index-assets.html sitemap.xml robots.txt google4bd56644f8007870.html _site/
+          cp index.html project-extinction-single-file.html index-assets.html sitemap.xml robots.txt google4bd56644f8007870.html analytics.js _site/
           cp -r assets _site/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
