@@ -2,7 +2,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 import json
 import xml.etree.ElementTree as ET
-URL = 'https://universal-gaming.github.io/Project-Extinction-/'
+URL = 'https://extinction.universalgaming.us/'
 class Head(HTMLParser):
     def __init__(self):
         super().__init__()
