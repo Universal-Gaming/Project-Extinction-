@@ -321,8 +321,8 @@ footer .links{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:1.2rem 0}foote
  <a class="ugn" href="https://www.universalgaming.us" target="_blank" rel="noopener">UGN STUDIOS</a>
  <a class="mark" href="#home">PROJECT: EXTINCTION</a>
  <div class="site-views" id="site-views" title="Total site page views since counter installation">
-  <span id="views-fallback">Visits: -</span>
-  <img id="views-badge" alt="Visits" height="20" hidden referrerpolicy="no-referrer">
+  <span id="views-fallback" role="status">Visits: -</span>
+  <img id="views-badge" alt="Total site visits (including repeat visits)" height="20" hidden referrerpolicy="no-referrer">
  </div>
  <button id="mb" aria-label="Open menu" aria-expanded="false" aria-controls="menu">☰</button>
  <ul id="menu">
@@ -662,10 +662,18 @@ let sx=0;lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:tr
 /* Shared site view counter — production only, no test or local-preview hits. */
 (function(){
  const badge=$('views-badge'),fallback=$('views-fallback');
- if(location.protocol!=='https:'||location.hostname!=='universal-gaming.github.io'||!location.pathname.startsWith('/Project-Extinction-/'))return;
- fallback.textContent='Visits: -';
- badge.onload=()=>{badge.hidden=false;fallback.hidden=true};
- badge.onerror=()=>{badge.hidden=true;fallback.hidden=false;fallback.textContent='Visits: -'};
+ const official=location.protocol==='https:'&&location.hostname==='extinction.universalgaming.us';
+ const legacy=location.protocol==='https:'&&location.hostname==='universal-gaming.github.io'&&location.pathname.startsWith('/Project-Extinction-/');
+ if(!official&&!legacy)return;
+ fallback.textContent='Visits: …';
+ const unavailable=()=>{
+  badge.hidden=true;fallback.hidden=false;fallback.textContent='Visits: —';
+  fallback.title='Visit counter unavailable';
+ };
+ const timeout=setTimeout(unavailable,10000);
+ badge.onload=()=>{clearTimeout(timeout);badge.hidden=false;fallback.hidden=true;fallback.removeAttribute('title')};
+ badge.onerror=()=>{clearTimeout(timeout);unavailable()};
+ // Keep the original key so visits on both domains share the existing total.
  badge.src='https://hits.sh/universal-gaming.github.io/Project-Extinction-.svg?view=total&style=flat-square&label=Visits%3A&color=08090B&labelColor=08090B';
 })();
 </script>
