@@ -48,26 +48,29 @@ for(const p of [page,page2,standalone]){
  assert.equal(await p.locator('#views-badge').getAttribute('src'),null);
  assert((await p.locator('#views-fallback').innerText()).includes('Visits: -'));
 }
-const counterPage=await browser.newPage({reducedMotion:'reduce'});
-const host='https://universal-gaming.github.io/Project-Extinction-/';
 const badgeURL='https://hits.sh/universal-gaming.github.io/Project-Extinction-.svg';
-let requests=0;
-await counterPage.route('**/*',route=>route.abort());
-await counterPage.route(host,route=>route.fulfill({contentType:'text/html',body:require('node:fs').readFileSync('index.html','utf8')}));
-await counterPage.route(badgeURL+'?*',route=>{requests++;return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="120" height="24"><text x="2" y="16">Site Views: 1</text></svg>'})});
-await counterPage.goto(host,{waitUntil:'domcontentloaded'});
-await counterPage.locator('#views-badge').waitFor({state:'visible'});
-assert.equal(requests,1);
-assert.equal(await counterPage.locator('nav #site-views').count(),1);
-assert.equal(await counterPage.locator('footer #site-views').count(),0);
-assert(await counterPage.locator('#views-fallback').isHidden());
-assert((await counterPage.locator('#views-badge').getAttribute('src')).includes('label=Visits%3A'));
-await counterPage.unroute(badgeURL+'?*');
-await counterPage.route(badgeURL+'?*',route=>route.abort());
-await counterPage.reload({waitUntil:'domcontentloaded'});
-await counterPage.waitForFunction(()=>!document.querySelector('#views-fallback').hidden && document.querySelector('#views-fallback').textContent==='Visits: -');
-assert(await counterPage.locator('#views-badge').isHidden());
-await counterPage.close();
+const publicHosts=['https://extinction.universalgaming.us/','https://universal-gaming.github.io/Project-Extinction-/'];
+for(const host of publicHosts){
+ const counterPage=await browser.newPage({reducedMotion:'reduce'});
+ let requests=0;
+ await counterPage.route('**/*',route=>route.abort());
+ await counterPage.route(host,route=>route.fulfill({contentType:'text/html',body:require('node:fs').readFileSync('index.html','utf8')}));
+ await counterPage.route(badgeURL+'?*',route=>{requests++;return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="120" height="24"><text x="2" y="16">Visits: 1</text></svg>'})});
+ await counterPage.goto(host,{waitUntil:'domcontentloaded'});
+ await counterPage.locator('#views-badge').waitFor({state:'visible'});
+ assert.equal(requests,1);
+ assert.equal(await counterPage.locator('nav #site-views').count(),1);
+ assert.equal(await counterPage.locator('footer #site-views').count(),0);
+ assert(await counterPage.locator('#views-fallback').isHidden());
+ assert((await counterPage.locator('#views-badge').getAttribute('src')).includes('label=Visits%3A'));
+ await counterPage.unroute(badgeURL+'?*');
+ await counterPage.route(badgeURL+'?*',route=>route.abort());
+ await counterPage.reload({waitUntil:'domcontentloaded'});
+ await counterPage.waitForFunction(()=>!document.querySelector('#views-fallback').hidden && document.querySelector('#views-fallback').textContent==='Visits: —');
+ assert(await counterPage.locator('#views-badge').isHidden());
+ assert.equal(await counterPage.locator('#views-fallback').getAttribute('title'),'Visit counter unavailable');
+ await counterPage.close();
+}
 console.log('Production-only site counter, mock badge rendering and network failure fallback PASS');
 console.log('Gallery count, lazy thumbnails, fullscreen originals, filters and standalone edition PASS');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
